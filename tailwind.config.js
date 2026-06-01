@@ -9,6 +9,9 @@ export default {
         accent: '#7c3aed',
         accentLight: '#a78bfa',
         surface: '#16213e',
+        'light-primary': '#f8fafc',
+        'light-secondary': '#e2e8f0',
+        'light-surface': '#ffffff',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
