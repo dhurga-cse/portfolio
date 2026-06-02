@@ -1,5 +1,5 @@
 import { FaReact, FaNodeJs, FaGitAlt, FaHtml5, FaCss3Alt, FaJava, FaPython } from 'react-icons/fa'
-import { SiMongodb, SiExpress, SiDjango, SiPostman, SiMysql, SiCplusplus, SiC } from 'react-icons/si'
+import { SiMongodb, SiExpress, SiDjango, SiPostman, SiMysql, SiCplusplus, SiC, SiSpringboot, SiPostgresql, SiIntellijidea, SiGooglecolab, SiJavascript } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
 
 const categories = [
@@ -7,12 +7,13 @@ const categories = [
     title: 'Languages',
     color: 'from-violet-500 to-purple-600',
     skills: [
-      { name: 'C',      icon: <SiC className="text-blue-400" /> },
-      { name: 'C++',    icon: <SiCplusplus className="text-blue-500" /> },
-      { name: 'Java',   icon: <FaJava className="text-orange-400" /> },
-      { name: 'Python', icon: <FaPython className="text-yellow-400" /> },
-      { name: 'HTML',   icon: <FaHtml5 className="text-orange-400" /> },
-      { name: 'CSS',    icon: <FaCss3Alt className="text-blue-400" /> },
+      { name: 'C',          icon: <SiC className="text-blue-400" /> },
+      { name: 'C++',        icon: <SiCplusplus className="text-blue-500" /> },
+      { name: 'Java',       icon: <FaJava className="text-orange-400" /> },
+      { name: 'Python',     icon: <FaPython className="text-yellow-400" /> },
+      { name: 'JavaScript', icon: <SiJavascript className="text-yellow-400" /> },
+      { name: 'HTML',       icon: <FaHtml5 className="text-orange-400" /> },
+      { name: 'CSS',        icon: <FaCss3Alt className="text-blue-400" /> },
     ],
   },
   {
@@ -23,17 +24,22 @@ const categories = [
       { name: 'Node.js',    icon: <FaNodeJs className="text-green-500" /> },
       { name: 'Express.js', icon: <SiExpress className="text-slate-400" /> },
       { name: 'Django',     icon: <SiDjango className="text-green-500" /> },
+      { name: 'SpringBoot', icon: <SiSpringboot className="text-green-400" /> },
     ],
   },
   {
     title: 'Database & Tools',
     color: 'from-emerald-500 to-teal-600',
     skills: [
-      { name: 'MongoDB',    icon: <SiMongodb className="text-green-500" /> },
-      { name: 'SQL',        icon: <SiMysql className="text-blue-400" /> },
+      { name: 'MongoDB',      icon: <SiMongodb className="text-green-500" /> },
+      { name: 'SQL',          icon: <SiMysql className="text-blue-400" /> },
+      { name: 'PostgreSQL',   icon: <SiPostgresql className="text-blue-400" /> },
       { name: 'Git & GitHub', icon: <FaGitAlt className="text-orange-400" /> },
-      { name: 'Postman',    icon: <SiPostman className="text-orange-500" /> },
-      { name: 'VS Code',    icon: <VscVscode className="text-blue-400" /> },
+      { name: 'Postman',      icon: <SiPostman className="text-orange-500" /> },
+      { name: 'VS Code',      icon: <VscVscode className="text-blue-400" /> },
+      { name: 'IntelliJ',     icon: <SiIntellijidea className="text-pink-500" /> },
+      { name: 'Google Colab', icon: <SiGooglecolab className="text-yellow-500" /> },
+      { name: 'PowerBI',      icon: <span className="text-yellow-400 font-bold text-xs">PBI</span> },
     ],
   },
   {

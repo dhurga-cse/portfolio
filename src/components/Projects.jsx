@@ -31,6 +31,36 @@ const projects = [
     color: 'from-pink-500/20 to-orange-500/20',
     year: '2026',
   },
+  {
+    title: 'CyberCrime Logger',
+    description: 'A Java-based cybercrime logging and tracking system to record, manage, and analyze cybercrime incidents with case management, status tracking, and reporting features.',
+    tech: ['Java', 'JDBC', 'PostgreSQL', 'HTML', 'CSS', 'JavaScript'],
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80',
+    github: 'https://github.com/dhurga-cse/CyberCrimeLogger',
+    live: '#',
+    color: 'from-red-500/20 to-orange-500/20',
+    year: '2025',
+  },
+  {
+    title: 'KanbanBoard',
+    description: 'A full-stack Kanban Board application built with Java Spring Boot featuring task management, drag-and-drop board columns (To Do, In Progress, Done), REST API backend, and PostgreSQL database integration.',
+    tech: ['Java', 'SpringBoot', 'PostgreSQL', 'REST API', 'HTML', 'CSS', 'JavaScript'],
+    image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&q=80',
+    github: 'https://github.com/SECE-24-28/javadb-projectleap-practiceproject-dhurga-cse',
+    live: '#',
+    color: 'from-blue-500/20 to-indigo-500/20',
+    year: '2025',
+  },
+  {
+    title: 'RuralGuard AI',
+    description: 'Edge AI-based wildlife detection system using YOLOv8 and OpenCV with multilingual alerts (Tamil/English), real-time siren & voice notifications, FastAPI backend, and an analytics dashboard.',
+    tech: ['Python', 'YOLOv8', 'OpenCV', 'FastAPI', 'Edge AI', 'Tamil/English NLP'],
+    image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=600&q=80',
+    github: 'https://github.com/dhurga-cse/RuralGuardAI',
+    live: '#',
+    color: 'from-green-500/20 to-emerald-500/20',
+    year: '2026',
+  },
 ]
 
 export default function Projects() {
