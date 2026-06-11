@@ -19,6 +19,13 @@ export default function Footer() {
       <p className="text-sm" style={{ color: 'var(--text-faint)' }}>
         © {new Date().getFullYear()} Dhurga. Built with React & Tailwind CSS.
       </p>
+      <a
+        href="/admin"
+        className="text-xs text-slate-600 hover:text-violet-500 transition-colors mt-2 inline-block"
+        title="Admin Panel"
+      >
+        ⚙ Admin
+      </a>
     </footer>
   )
 }

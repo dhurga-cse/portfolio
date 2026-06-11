@@ -25,6 +25,14 @@ export default function About() {
               </div>
             ))}
           </div>
+          <div className="mt-4 p-4 bg-surface border border-violet-500/20 rounded-xl">
+            <p className="text-xs text-slate-400 uppercase tracking-widest mb-2">Built With</p>
+            <div className="flex flex-wrap gap-2">
+              {['React', 'Node.js', 'Express', 'MongoDB', 'JWT Auth', 'REST API', 'Admin Dashboard'].map((t) => (
+                <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400">{t}</span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
