@@ -27,7 +27,7 @@ export default function Footer() {
           <p className="font-mono text-sm font-semibold mb-1" style={{ color: 'var(--lime)' }}>DG.</p>
           <p className="text-xs font-semibold mb-1" style={{ color: 'var(--text-muted)' }}>Dhurga G — Full Stack Developer</p>
           <p className="text-xs" style={{ color: 'var(--text-faint)' }}>
-            © {new Date().getFullYear()} Dhurga Ganesan. Built with React &amp; Node.js.
+            © {new Date().getFullYear()} Dhurga G. Built with React &amp; Node.js.
           </p>
         </motion.div>
 
