@@ -9,7 +9,7 @@ const achievements = [
     title: 'Finalist — Reverse Coding X',
     org: 'Shaastra 2026, IIT Madras',
     year: '2026',
-    desc: 'Selected as a finalist in Reverse Coding X at Shaastra, the prestigious annual technical festival of IIT Madras.',
+    desc: 'Finalist in Reverse Coding X at Shaastra, the annual technical festival of IIT Madras.',
     certificate: '/reverse-coding-certificate.png',
     icon: FaTrophy,
     highlight: true,
@@ -18,7 +18,7 @@ const achievements = [
     title: 'Elite Her',
     org: 'Elite Her Program',
     year: '2026',
-    desc: 'Recognized through the Elite Her program, celebrating excellence and achievement among women in technology and innovation.',
+    desc: 'Recognized through the Elite Her program for excellence among women in technology and innovation.',
     certificate: '/elite-her-certificate.png',
     icon: FaStar,
   },
@@ -26,7 +26,7 @@ const achievements = [
     title: 'Hackathon Participant',
     org: 'Coimbatore Institute of Technology',
     year: '2026',
-    desc: 'Participated in a national-level hackathon at CIT, building innovative solutions under tight deadlines.',
+    desc: 'Participated in a national-level hackathon at CIT, building solutions under tight deadlines.',
     certificate: '/cit-hackathon-certificate.png',
     icon: FaUsers,
   },
@@ -34,7 +34,7 @@ const achievements = [
     title: 'Design Thinking',
     org: 'Certification Program',
     year: '2026',
-    desc: 'Completed a Design Thinking certification — human-centered problem solving, ideation, prototyping, and innovative solution design.',
+    desc: 'Completed a Design Thinking certification covering human-centered problem solving, ideation and prototyping.',
     certificate: '/design-thinking-certificate.png',
     icon: FaLightbulb,
   },
@@ -42,7 +42,7 @@ const achievements = [
     title: 'Young Turks',
     org: 'Young Turks Program',
     year: '2025',
-    desc: 'Selected for the Young Turks program, recognizing young innovators and emerging leaders in technology and entrepreneurship.',
+    desc: 'Selected for the Young Turks program recognizing young innovators and emerging leaders in technology.',
     certificate: '/young-turks-certificate.png',
     icon: FaRocket,
   },
@@ -81,7 +81,7 @@ export default function Achievements() {
               className="grid md:grid-cols-[80px_1fr_160px] gap-0 group"
               style={{
                 borderTop: '1px solid var(--border)',
-                padding: '2rem 0',
+                padding: '1.5rem 0',
                 background: highlight ? 'rgba(182,245,66,0.03)' : 'transparent',
               }}
               whileHover={{ background: highlight ? 'rgba(182,245,66,0.05)' : 'rgba(255,255,255,0.01)' }}

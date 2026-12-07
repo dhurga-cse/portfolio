@@ -49,7 +49,7 @@ body {
   }
 
   .section-pad {
-    @apply py-24 px-5 sm:px-8 md:px-16 lg:px-24;
+    @apply py-32 px-5 sm:px-8 md:px-16 lg:px-24;
   }
 
   .label {
@@ -60,6 +60,7 @@ body {
   .section-title {
     @apply text-4xl sm:text-5xl font-black tracking-tight leading-none;
     color: var(--text);
+    letter-spacing: -0.02em;
   }
 
   .divider {
@@ -135,8 +136,18 @@ body::after {
 
 /* ── Mobile ── */
 @media (max-width: 640px) {
-  .section-pad { padding: 4rem 1.25rem; }
-  .section-title { font-size: clamp(2rem, 10vw, 3rem); }
+  .section-pad { padding: 5rem 1.25rem; }
+  .section-title { font-size: clamp(2rem, 9vw, 2.8rem); }
+
+  /* Hero mobile */
+  #hero { padding-top: 5.5rem; }
+  #hero h1 { font-size: clamp(3rem, 16vw, 5rem) !important; }
+
+  /* Contact form mobile */
+  #contact .grid { grid-template-columns: 1fr; }
+
+  /* Project cards mobile */
+  #projects .grid { grid-template-columns: 1fr; }
 }
 
 /* ── Prevent horizontal overflow ── */

@@ -16,6 +16,8 @@ const featured = [
     year: '2025',
     problem: 'Urban navigation tools often lack accessibility features and real-time route optimization for diverse user needs.',
     solution: 'Built a Django web application integrating Leaflet.js maps with OpenRouteService API to provide intelligent, accessible route planning.',
+    architecture: 'Django backend serves REST endpoints consumed by a Leaflet.js frontend. MongoDB stores location data and user preferences. OpenRouteService API handles route computation.',
+    contribution: 'Sole developer — designed the full system architecture, integrated the mapping APIs, built the Django backend, and implemented the responsive frontend.',
     features: ['Real-time route mapping with Leaflet.js', 'Accessibility-aware navigation options', 'Location-based information overlay', 'OpenRouteService API integration', 'Responsive Bootstrap UI'],
     // Visual config
     bg: '#0d1a0d',
@@ -33,6 +35,8 @@ const featured = [
     year: '2025',
     problem: 'Visually impaired individuals face significant barriers in independently interpreting their physical environment.',
     solution: 'Combined YOLO object detection, Tesseract OCR for text recognition, and TTS output into a unified assistive pipeline.',
+    architecture: 'Python application using OpenCV for camera input, YOLOv8 for object detection, Tesseract for OCR, and a face recognition module. All outputs are converted to speech via a TTS engine.',
+    contribution: 'Sole developer — integrated four independent AI/ML libraries into a single real-time pipeline and designed the accessibility-first interaction model.',
     features: ['Real-time object detection with YOLO', 'Text recognition via Tesseract OCR', 'Face recognition capability', 'Text-to-speech voice output', 'Designed for accessibility'],
     bg: '#0a0f1a',
     accentColor: '#B6F542',
@@ -49,6 +53,8 @@ const featured = [
     year: '2026',
     problem: 'Travel planning is fragmented across multiple tools — itineraries, budgets, and recommendations are rarely unified.',
     solution: 'Built a complete MERN stack application with a unified dashboard for trip planning, expense tracking, and recommendations.',
+    architecture: 'React frontend communicates with an Express.js REST API backed by MongoDB Atlas. Component-based UI with React Router for navigation between dashboard views.',
+    contribution: 'Sole developer — built the full MERN stack from scratch including database schema design, REST API, and the React dashboard UI.',
     features: ['Trip itinerary management', 'Route planning and optimization', 'Expense tracking dashboard', 'Travel recommendations', 'Full MERN stack architecture'],
     bg: '#0f0f1a',
     accentColor: '#B6F542',
@@ -65,6 +71,8 @@ const featured = [
     year: '2026',
     problem: 'Rural farming communities face crop and property damage from wildlife with no affordable real-time detection system.',
     solution: 'Deployed YOLOv8 on edge hardware with FastAPI backend, multilingual alert system (Tamil/English), and analytics dashboard.',
+    architecture: 'YOLOv8 model runs on edge hardware for low-latency inference. FastAPI serves the detection results to a web dashboard. Alert system triggers audio notifications in Tamil and English.',
+    contribution: 'Sole developer — trained and deployed the detection model, built the FastAPI backend, implemented the multilingual alert system, and designed the analytics dashboard.',
     features: ['YOLOv8 real-time wildlife detection', 'Edge AI deployment (low latency)', 'Multilingual alerts — Tamil & English', 'Real-time siren & voice notifications', 'Analytics dashboard for incident tracking'],
     bg: '#1a0f0a',
     accentColor: '#B6F542',
@@ -120,11 +128,10 @@ function MapVisual({ title, accent }) {
       <circle cx="240" cy="160" r="5" fill="rgba(255,255,255,0.5)"/>
       <circle cx="240" cy="160" r="10" fill="rgba(255,255,255,0.08)"/>
       {/* UI panel */}
-      <rect x="16" y="16" width="140" height="72" rx="2" fill="rgba(10,10,10,0.85)" stroke="rgba(182,245,66,0.2)" strokeWidth="1"/>
+      <rect x="16" y="16" width="140" height="56" rx="2" fill="rgba(10,10,10,0.85)" stroke="rgba(182,245,66,0.2)" strokeWidth="1"/>
       <text x="28" y="36" fill={accent} fontSize="8" fontFamily="monospace" opacity="0.8">SMART CITY NAVIGATOR</text>
-      <text x="28" y="52" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="monospace">Route: Optimized</text>
-      <text x="28" y="64" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="monospace">Distance: 4.2 km</text>
-      <text x="28" y="76" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="monospace">Accessibility: ON</text>
+      <text x="28" y="52" fill="rgba(255,255,255,0.4)" fontSize="7" fontFamily="monospace">Leaflet.js · OpenRouteService</text>
+      <text x="28" y="64" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">Django · MongoDB</text>
       {/* Compass */}
       <circle cx="448" cy="272" r="20" fill="rgba(10,10,10,0.7)" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/>
       <text x="448" y="267" fill={accent} fontSize="9" fontFamily="monospace" textAnchor="middle">N</text>
@@ -151,22 +158,19 @@ function VisionVisual({ accent }) {
       <rect x="120" y="80" width="100" height="120" rx="1" fill="none" stroke={accent} strokeWidth="1.5" strokeDasharray="4 2" opacity="0.7"/>
       <rect x="260" y="100" width="80" height="90" rx="1" fill="none" stroke="rgba(255,200,100,0.7)" strokeWidth="1.5" strokeDasharray="4 2"/>
       <rect x="160" y="190" width="120" height="60" rx="1" fill="none" stroke="rgba(100,200,255,0.6)" strokeWidth="1.5" strokeDasharray="4 2"/>
-      {/* Labels */}
-      <rect x="120" y="68" width="60" height="14" rx="1" fill={accent} opacity="0.9"/>
-      <text x="126" y="79" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">PERSON 94%</text>
-      <rect x="260" y="88" width="52" height="14" rx="1" fill="rgba(255,200,100,0.9)"/>
-      <text x="265" y="99" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">OBJECT 87%</text>
-      <rect x="160" y="178" width="46" height="14" rx="1" fill="rgba(100,200,255,0.9)"/>
-      <text x="165" y="189" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">TEXT 91%</text>
+      {/* Labels — no confidence scores */}
+      <rect x="120" y="68" width="52" height="14" rx="1" fill={accent} opacity="0.9"/>
+      <text x="126" y="79" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">PERSON</text>
+      <rect x="260" y="88" width="44" height="14" rx="1" fill="rgba(255,200,100,0.9)"/>
+      <text x="265" y="99" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">OBJECT</text>
+      <rect x="160" y="178" width="36" height="14" rx="1" fill="rgba(100,200,255,0.9)"/>
+      <text x="165" y="189" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">TEXT</text>
       {/* Scan line */}
       <line x1="40" y1="160" x2="440" y2="160" stroke={accent} strokeWidth="1" opacity="0.3"/>
-      {/* Status bar */}
+      {/* Status bar — no fake live status */}
       <rect x="40" y="256" width="400" height="34" fill="rgba(0,0,0,0.6)"/>
-      <circle cx="60" cy="273" r="5" fill={accent} opacity="0.9"/>
-      <text x="74" y="277" fill={accent} fontSize="8" fontFamily="monospace">YOLO v8 · LIVE</text>
-      <text x="260" y="277" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="monospace">OCR: ACTIVE · TTS: ON</text>
-      {/* FPS counter */}
-      <text x="400" y="277" fill="rgba(255,255,255,0.3)" fontSize="8" fontFamily="monospace">30fps</text>
+      <text x="74" y="277" fill={accent} fontSize="8" fontFamily="monospace">YOLOv8 · Tesseract OCR · TTS</text>
+      <text x="340" y="277" fill="rgba(255,255,255,0.3)" fontSize="8" fontFamily="monospace">Python · OpenCV</text>
     </svg>
   )
 }
@@ -180,11 +184,11 @@ function DashboardVisual({ accent }) {
       <circle cx="20" cy="20" r="6" fill={accent} opacity="0.8"/>
       <text x="34" y="24" fill="rgba(255,255,255,0.7)" fontSize="9" fontFamily="monospace" fontWeight="bold">WanderWise</text>
       <text x="340" y="24" fill="rgba(255,255,255,0.3)" fontSize="8" fontFamily="monospace">Dashboard · Trips · Budget</text>
-      {/* Stat cards */}
-      {[['3', 'Active Trips', 60], ['₹24,500', 'Budget Used', 200], ['12', 'Destinations', 340]].map(([val, lbl, x]) => (
+      {/* Stat cards — illustrative only */}
+      {[['Trips', 'Itineraries', 60], ['Budget', 'Tracker', 200], ['Routes', 'Planner', 340]].map(([val, lbl, x]) => (
         <g key={lbl}>
           <rect x={x} y="52" width="110" height="56" rx="2" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
-          <text x={x+12} y="74" fill={accent} fontSize="14" fontFamily="monospace" fontWeight="bold">{val}</text>
+          <text x={x+12} y="74" fill={accent} fontSize="12" fontFamily="monospace" fontWeight="bold">{val}</text>
           <text x={x+12} y="90" fill="rgba(255,255,255,0.35)" fontSize="7" fontFamily="monospace">{lbl}</text>
         </g>
       ))}
@@ -197,14 +201,14 @@ function DashboardVisual({ accent }) {
         </g>
       ))}
       <line x1="52" y1="220" x2="360" y2="220" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
-      {/* Trip list */}
+      {/* Trip list — no invented place names */}
       <rect x="380" y="120" width="88" height="160" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
-      <text x="392" y="138" fill={accent} fontSize="7" fontFamily="monospace">UPCOMING</text>
-      {['Ooty · Jun 12', 'Goa · Jul 4', 'Munnar · Aug'].map((t, i) => (
+      <text x="392" y="138" fill={accent} fontSize="7" fontFamily="monospace">ITINERARY</text>
+      {['Trip 1', 'Trip 2', 'Trip 3'].map((t, i) => (
         <g key={t}>
           <line x1="388" y1={152+i*32} x2="460" y2={152+i*32} stroke="rgba(255,255,255,0.05)" strokeWidth="1"/>
-          <circle cx="394" cy={162+i*32} r="3" fill={accent} opacity="0.6"/>
-          <text x="402" y={166+i*32} fill="rgba(255,255,255,0.4)" fontSize="7" fontFamily="monospace">{t}</text>
+          <circle cx="394" cy={162+i*32} r="3" fill={accent} opacity="0.4"/>
+          <text x="402" y={166+i*32} fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">{t}</text>
         </g>
       ))}
       {/* Bottom status */}
@@ -233,22 +237,16 @@ function DetectionVisual({ accent }) {
           <line x1={x} y1={y} x2={x} y2={y+dy*12} stroke={accent} strokeWidth="2"/>
         </g>
       })}
-      {/* Label */}
-      <rect x="80" y="36" width="80" height="16" rx="1" fill={accent}/>
-      <text x="86" y="48" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">WILDLIFE 96%</text>
-      {/* Alert badge */}
-      <circle cx="240" cy="50" r="12" fill="rgba(255,80,80,0.9)"/>
-      <text x="240" y="54" fill="#fff" fontSize="9" fontFamily="monospace" textAnchor="middle" fontWeight="bold">!</text>
-      {/* LIVE badge */}
-      <rect x="20" y="20" width="40" height="16" rx="1" fill="rgba(255,80,80,0.8)"/>
-      <text x="26" y="31" fill="#fff" fontSize="8" fontFamily="monospace" fontWeight="bold">LIVE</text>
-      {/* Alert panel */}
+      {/* Label — no confidence score */}
+      <rect x="80" y="36" width="68" height="16" rx="1" fill={accent}/>
+      <text x="86" y="48" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">DETECTION</text>
+      {/* Alert panel — no invented timestamps */}
       <rect x="296" y="20" width="164" height="180" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
       <text x="308" y="40" fill={accent} fontSize="8" fontFamily="monospace">ALERT LOG</text>
-      {[['22:14', 'Elephant detected', accent],['22:09', 'Boar detected', 'rgba(255,200,100,0.8)'],['21:55', 'Clear', 'rgba(255,255,255,0.3)']].map(([t,msg,c],i) => (
+      {[['Event 1', 'Wildlife detected', accent],['Event 2', 'Motion detected', 'rgba(255,200,100,0.8)'],['Event 3', 'Area clear', 'rgba(255,255,255,0.3)']].map(([t,msg,c],i) => (
         <g key={i}>
           <line x1="300" y1={52+i*40} x2="456" y2={52+i*40} stroke="rgba(255,255,255,0.05)" strokeWidth="1"/>
-          <text x="308" y={66+i*40} fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">{t}</text>
+          <text x="308" y={66+i*40} fill="rgba(255,255,255,0.25)" fontSize="7" fontFamily="monospace">{t}</text>
           <text x="308" y={78+i*40} fill={c} fontSize="7" fontFamily="monospace">{msg}</text>
         </g>
       ))}
@@ -330,14 +328,20 @@ function ProjectModal({ project, onClose }) {
 
           <div className="p-8 flex flex-col gap-8">
             <div>
-              <p className="label mb-3">Problem</p>
+              <p className="label mb-3">Problem Statement</p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.problem}</p>
             </div>
-            <div>
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
               <p className="label mb-3">Solution</p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.solution}</p>
             </div>
-            <div>
+            {project.architecture && (
+              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
+                <p className="label mb-3">Architecture</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.architecture}</p>
+              </div>
+            )}
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
               <p className="label mb-4">Key Features</p>
               <div className="flex flex-col gap-2.5">
                 {project.features.map((f) => (
@@ -348,7 +352,7 @@ function ProjectModal({ project, onClose }) {
                 ))}
               </div>
             </div>
-            <div>
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
               <p className="label mb-4">Technologies</p>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
@@ -358,17 +362,25 @@ function ProjectModal({ project, onClose }) {
                 ))}
               </div>
             </div>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-sm font-semibold self-start transition-colors"
-              style={{ color: 'var(--text-muted)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
-            >
-              <FaGithub /> View on GitHub <FaArrowRight className="text-xs" />
-            </a>
+            {project.contribution && (
+              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
+                <p className="label mb-3">My Contribution</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.contribution}</p>
+              </div>
+            )}
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold transition-colors btn-ghost"
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
+              >
+                <FaGithub /> View on GitHub <FaArrowRight className="text-xs" />
+              </a>
+            </div>
           </div>
         </motion.div>
       </motion.div>
@@ -382,7 +394,6 @@ export default function Projects() {
   const [selected, setSelected]       = useState(null)
   const [showAll, setShowAll]         = useState(false)
   const [search, setSearch]           = useState('')
-  const [techFilter, setTechFilter]   = useState('')
   const header = useReveal()
   const list   = useReveal()
   const more   = useReveal()
@@ -397,19 +408,13 @@ export default function Projects() {
     ? apiProjects.filter(p => !featured.find(f => f.title === p.title))
     : secondary
 
-  const allTechs = [...new Set([...featured, ...secondary].flatMap(p => p.tech))].sort()
+  const filteredFeatured = featured.filter(p =>
+    !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())
+  )
 
-  const filteredFeatured = featured.filter(p => {
-    const ms = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())
-    const mt = !techFilter || p.tech.some(t => t.toLowerCase().includes(techFilter.toLowerCase()))
-    return ms && mt
-  })
-
-  const filteredExtra = extraProjects.filter(p => {
-    const ms = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())
-    const mt = !techFilter || p.tech.some(t => t.toLowerCase().includes(techFilter.toLowerCase()))
-    return ms && mt
-  })
+  const filteredExtra = extraProjects.filter(p =>
+    !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())
+  )
 
   return (
     <section id="projects" className="section-pad" style={{ borderTop: '1px solid var(--border)', background: 'var(--bg-2)' }}>
@@ -429,25 +434,23 @@ export default function Projects() {
               Featured<br /><span style={{ color: 'var(--lime)' }}>Projects</span>
             </motion.h2>
           </div>
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <motion.div variants={fadeUp} className="relative w-full md:w-56">
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search projects..."
-              className="px-4 py-2.5 text-sm outline-none font-mono w-full sm:w-48"
+              className="w-full px-4 py-2.5 text-sm outline-none font-mono pr-8"
               style={{ background: 'var(--bg-3)', border: '1px solid var(--border-md)', color: 'var(--text)' }}
               onFocus={e => e.target.style.borderColor = 'var(--lime)'}
               onBlur={e => e.target.style.borderColor = 'var(--border-md)'}
             />
-            <select
-              value={techFilter}
-              onChange={e => setTechFilter(e.target.value)}
-              className="px-4 py-2.5 text-sm outline-none font-mono"
-              style={{ background: 'var(--bg-3)', border: '1px solid var(--border-md)', color: 'var(--text-muted)' }}
-            >
-              <option value="">All Tech</option>
-              {allTechs.map(t => <option key={t} value={t}>{t}</option>)}
-            </select>
+            {search && (
+              <button
+                onClick={() => setSearch('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs"
+                style={{ color: 'var(--text-faint)' }}
+              >✕</button>
+            )}
           </motion.div>
         </motion.div>
 

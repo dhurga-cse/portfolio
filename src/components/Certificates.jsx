@@ -30,8 +30,12 @@ const categories = [
   },
 ]
 
-function CertCategory({ label, items, onView }) {
+function CertCategory({ label, items, onView, defaultCollapsed }) {
+  const [expanded, setExpanded] = useState(!defaultCollapsed)
   const { ref, inView } = useReveal()
+  const visible = expanded ? items : items.slice(0, 3)
+  const hasMore = items.length > 3
+
   return (
     <motion.div
       ref={ref}
@@ -45,12 +49,12 @@ function CertCategory({ label, items, onView }) {
         <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>{items.length}</span>
       </motion.div>
       <div className="flex flex-col">
-        {items.map(({ title, issuer, year, certificate }) => (
+        {visible.map(({ title, issuer, year, certificate }) => (
           <motion.div
             key={title}
             variants={fadeUp}
             className="grid grid-cols-[1fr_auto] items-center group cursor-pointer"
-            style={{ borderTop: '1px solid var(--border)', padding: '1.25rem 0' }}
+            style={{ borderTop: '1px solid var(--border)', padding: '1.1rem 0' }}
             onClick={() => certificate && onView(certificate)}
             whileHover={{ x: 4 }}
             transition={{ duration: 0.15 }}
@@ -74,7 +78,20 @@ function CertCategory({ label, items, onView }) {
             </span>
           </motion.div>
         ))}
-        <div style={{ borderTop: '1px solid var(--border)' }} />
+        {hasMore && (
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '0.75rem' }}>
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="font-mono text-xs transition-colors flex items-center gap-2"
+              style={{ color: 'var(--text-faint)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
+            >
+              {expanded ? `− Show less` : `+ Show ${items.length - 3} more`}
+            </button>
+          </div>
+        )}
+        {!hasMore && <div style={{ borderTop: '1px solid var(--border)' }} />}
       </div>
     </motion.div>
   )
@@ -99,8 +116,8 @@ export default function Certificates() {
         </motion.div>
 
         <div className="flex flex-col gap-12">
-          {categories.map(({ label, items }) => (
-            <CertCategory key={label} label={label} items={items} onView={setModal} />
+          {categories.map(({ label, items }, i) => (
+            <CertCategory key={label} label={label} items={items} onView={setModal} defaultCollapsed={i === 0} />
           ))}
         </div>
       </div>
