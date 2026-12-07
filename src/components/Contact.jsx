@@ -54,7 +54,7 @@ export default function Contact() {
         >
           <motion.p variants={fadeIn} className="label mb-4">Contact</motion.p>
           <motion.h2 variants={fadeUp} className="section-title mb-4">
-            Let's Work<br /><span style={{ color: 'var(--lime)' }}>Together</span>
+            Let's Work<br /><span style={{ color: 'var(--cyan)' }}>Together</span>
           </motion.h2>
           <motion.p variants={fadeUp} className="text-base mb-16 max-w-lg" style={{ color: 'var(--text-muted)' }}>
             Open to internships, collaborations, and interesting projects. Reach out and I'll get back to you.
@@ -86,10 +86,10 @@ export default function Contact() {
                     whileHover={{ x: 4 }}
                     transition={{ duration: 0.15 }}
                   >
-                    <Icon className="text-xl flex-shrink-0" style={{ color: 'var(--lime)' }} />
+                    <Icon className="text-xl flex-shrink-0" style={{ color: 'var(--cyan)' }} />
                     <div>
                       <p className="font-mono text-xs mb-0.5" style={{ color: 'var(--text-faint)' }}>{label}</p>
-                      <p className="text-sm font-medium transition-colors group-hover:text-[var(--lime)]" style={{ color: 'var(--text)' }}>
+                      <p className="text-sm font-medium transition-colors group-hover:text-[#22D3EE]" style={{ color: 'var(--text)' }}>
                         {value}
                       </p>
                     </div>
@@ -103,11 +103,11 @@ export default function Contact() {
               <div className="flex items-center gap-2 mb-2">
                 <motion.span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: 'var(--lime)', boxShadow: '0 0 6px var(--lime)' }}
+                  style={{ background: 'var(--cyan)', boxShadow: '0 0 6px var(--cyan)' }}
                   animate={{ opacity: [1, 0.4, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
-                <span className="text-sm font-mono" style={{ color: 'var(--lime)' }}>Open to opportunities</span>
+                <span className="text-sm font-mono" style={{ color: 'var(--cyan)' }}>Open to opportunities</span>
               </div>
               <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Internships · Collaborations · Projects</p>
               <p className="text-xs mt-2 font-mono" style={{ color: 'var(--text-faint)' }}>Response within 24 hours.</p>
@@ -138,7 +138,7 @@ export default function Contact() {
                     placeholder={placeholder}
                     className="w-full px-4 py-3 text-sm outline-none transition-colors"
                     style={inputStyle}
-                    onFocus={e => e.target.style.borderColor = 'var(--lime)'}
+                    onFocus={e => e.target.style.borderColor = 'var(--cyan)'}
                     onBlur={e => e.target.style.borderColor = 'var(--border-md)'}
                   />
                 </div>
@@ -152,7 +152,7 @@ export default function Contact() {
                 placeholder="What's this about?"
                 className="w-full px-4 py-3 text-sm outline-none transition-colors"
                 style={inputStyle}
-                onFocus={e => e.target.style.borderColor = 'var(--lime)'}
+                onFocus={e => e.target.style.borderColor = 'var(--cyan)'}
                 onBlur={e => e.target.style.borderColor = 'var(--border-md)'}
               />
             </motion.div>
@@ -164,13 +164,13 @@ export default function Contact() {
                 placeholder="Tell me about your project or opportunity..."
                 className="w-full px-4 py-3 text-sm outline-none resize-none transition-colors"
                 style={inputStyle}
-                onFocus={e => e.target.style.borderColor = 'var(--lime)'}
+                onFocus={e => e.target.style.borderColor = 'var(--cyan)'}
                 onBlur={e => e.target.style.borderColor = 'var(--border-md)'}
               />
             </motion.div>
 
             {status === 'success' && (
-              <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="text-sm font-mono" style={{ color: 'var(--lime)' }}>
+              <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="text-sm font-mono" style={{ color: 'var(--cyan)' }}>
                 Message sent successfully.
               </motion.p>
             )}

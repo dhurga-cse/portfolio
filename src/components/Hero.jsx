@@ -30,7 +30,7 @@ function GridCanvas() {
           const alpha = 0.04 + 0.06 * Math.abs(Math.sin(dist * 0.4 - tick))
           ctx.beginPath()
           ctx.arc(c * spacing, r * spacing, 1, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(182,245,66,${alpha})`
+          ctx.fillStyle = `rgba(34,211,238,${alpha})`
           ctx.fill()
         }
       }
@@ -68,7 +68,7 @@ export default function Hero() {
         className="absolute top-0 right-0 pointer-events-none"
         style={{
           width: '50vw', height: '50vh',
-          background: 'radial-gradient(circle at 90% 5%, rgba(182,245,66,0.07) 0%, transparent 60%)',
+          background: 'radial-gradient(circle at 90% 5%, rgba(34,211,238,0.07) 0%, transparent 60%)',
         }}
       />
 

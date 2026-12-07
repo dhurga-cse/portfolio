@@ -46,9 +46,9 @@ export default function Navbar() {
     <header
       className="fixed top-0 w-full z-50 transition-all duration-300"
       style={{
-        background: scrolled ? 'rgba(10,10,10,0.96)' : 'transparent',
+        background: scrolled ? 'rgba(8,9,12,0.96)' : 'transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
+        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
       }}
     >
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 lg:px-24 py-5 flex items-center justify-between">
@@ -132,7 +132,7 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden overflow-hidden"
-            style={{ background: 'rgba(10,10,10,0.98)', borderTop: '1px solid var(--border)' }}
+            style={{ background: 'rgba(8,9,12,0.98)', borderTop: '1px solid var(--border)' }}
           >
             <div className="px-5 pb-8 pt-4 flex flex-col gap-1">
               {links.map(({ label, id }, i) => (

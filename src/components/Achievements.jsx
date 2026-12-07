@@ -82,29 +82,29 @@ export default function Achievements() {
               style={{
                 borderTop: '1px solid var(--border)',
                 padding: '1.5rem 0',
-                background: highlight ? 'rgba(182,245,66,0.03)' : 'transparent',
+                background: highlight ? 'rgba(34,211,238,0.04)' : 'transparent',
               }}
-              whileHover={{ background: highlight ? 'rgba(182,245,66,0.05)' : 'rgba(255,255,255,0.01)' }}
+              whileHover={{ background: highlight ? 'rgba(34,211,238,0.07)' : 'rgba(255,255,255,0.01)' }}
               transition={{ duration: 0.15 }}
             >
               {/* Index + Icon */}
               <div className="flex flex-col items-start gap-3 pb-2 md:pb-0">
-                <span className="font-mono text-xs tracking-widest" style={{ color: highlight ? 'var(--lime)' : 'var(--text-faint)' }}>
+                <span className="font-mono text-xs tracking-widest" style={{ color: highlight ? 'var(--cyan)' : 'var(--text-faint)' }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <Icon className="text-base" style={{ color: highlight ? 'var(--lime)' : 'var(--text-faint)' }} />
+                <Icon className="text-base" style={{ color: highlight ? 'var(--cyan)' : 'var(--text-faint)' }} />
               </div>
 
               {/* Content */}
               <div className="md:px-8">
                 <div className="flex items-center gap-3 mb-1 flex-wrap">
-                  <h3 className="text-lg font-bold" style={{ color: highlight ? 'var(--lime)' : 'var(--text)' }}>
+                  <h3 className="text-lg font-bold" style={{ color: highlight ? 'var(--cyan)' : 'var(--text)' }}>
                     {title}
                   </h3>
                   {highlight && (
                     <span
                       className="font-mono text-xs px-2 py-0.5"
-                      style={{ background: 'rgba(182,245,66,0.12)', color: 'var(--lime)', border: '1px solid rgba(182,245,66,0.3)' }}
+                      style={{ background: 'rgba(34,211,238,0.12)', color: 'var(--cyan)', border: '1px solid rgba(34,211,238,0.3)' }}
                     >
                       Featured
                     </span>
@@ -123,7 +123,7 @@ export default function Achievements() {
                     onClick={() => setModal(certificate)}
                     className="flex items-center gap-2 text-xs font-mono transition-colors whitespace-nowrap"
                     style={{ color: 'var(--text-faint)' }}
-                    whileHover={{ color: 'var(--lime)', x: -2 }}
+                    whileHover={{ color: 'var(--cyan)', x: -2 }}
                   >
                     <HiBadgeCheck /> View Cert
                   </motion.button>

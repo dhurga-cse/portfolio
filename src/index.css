@@ -7,18 +7,31 @@
 
 /* ── Design Tokens ── */
 :root {
-  --lime:          #B6F542;
-  --lime-dim:      rgba(182,245,66,0.12);
-  --lime-border:   rgba(182,245,66,0.25);
-  --bg:            #0a0a0a;
-  --bg-2:          #111111;
-  --bg-3:          #141414;
-  --bg-4:          #1a1a1a;
-  --text:          #f0f0f0;
-  --text-muted:    #888888;
-  --text-faint:    #555555;
-  --border:        rgba(255,255,255,0.07);
-  --border-md:     rgba(255,255,255,0.11);
+  /* Accent — Electric Cyan */
+  --cyan:          #22D3EE;
+  --cyan-2:        #06B6D4;
+  --cyan-deep:     #0891B2;
+  --cyan-hi:       #67E8F9;
+  --cyan-glow:     rgba(34, 211, 238, 0.25);
+  --cyan-dim:      rgba(34, 211, 238, 0.12);
+  --cyan-border:   rgba(34, 211, 238, 0.30);
+
+  /* Backgrounds */
+  --bg:            #08090C;
+  --bg-2:          #0D1117;
+  --bg-3:          #10151B;
+  --bg-4:          #171C22;
+  --bg-5:          #1D252D;
+
+  /* Text */
+  --text:          #E5F4F7;
+  --text-muted:    #B0BEC5;
+  --text-faint:    #65717A;
+
+  /* Borders */
+  --border:        #26323B;
+  --border-md:     #2E3D48;
+  --border-active: #22D3EE;
 }
 
 /* ── Reset ── */
@@ -36,16 +49,16 @@ body {
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
 
 /* ── Selection ── */
-::selection { background: var(--lime); color: #000; }
+::selection { background: var(--cyan); color: #000; }
 
 /* ── Utilities ── */
 @layer utilities {
 
-  .lime-text {
-    color: var(--lime);
+  .cyan-text {
+    color: var(--cyan);
   }
 
   .section-pad {
@@ -54,7 +67,7 @@ body {
 
   .label {
     @apply text-xs font-mono tracking-[0.2em] uppercase;
-    color: var(--lime);
+    color: var(--cyan);
   }
 
   .section-title {
@@ -68,14 +81,14 @@ body {
     background: var(--border);
   }
 
-  /* Lime accent button */
+  /* Primary cyan button */
   .btn-lime {
     @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200;
-    background: var(--lime);
+    background: var(--cyan);
     color: #000;
   }
   .btn-lime:hover {
-    background: #d4ff7a;
+    background: var(--cyan-hi);
     transform: translateY(-1px);
   }
 
@@ -86,28 +99,28 @@ body {
     color: var(--text-muted);
   }
   .btn-ghost:hover {
-    border-color: var(--lime);
-    color: var(--lime);
+    border-color: var(--cyan);
+    color: var(--cyan);
   }
 
   /* Card */
   .card {
-    background: var(--bg-3);
+    background: var(--bg-4);
     border: 1px solid var(--border);
     transition: border-color 0.2s ease;
   }
   .card:hover {
-    border-color: rgba(182,245,66,0.2);
+    border-color: var(--cyan-border);
   }
 
-  /* Lime dot */
-  .lime-dot::before {
+  /* Cyan dot */
+  .cyan-dot::before {
     content: '';
     display: inline-block;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--lime);
+    background: var(--cyan);
     margin-right: 8px;
     vertical-align: middle;
   }

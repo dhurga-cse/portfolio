@@ -20,8 +20,8 @@ const featured = [
     contribution: 'Sole developer — designed the full system architecture, integrated the mapping APIs, built the Django backend, and implemented the responsive frontend.',
     features: ['Real-time route mapping with Leaflet.js', 'Accessibility-aware navigation options', 'Location-based information overlay', 'OpenRouteService API integration', 'Responsive Bootstrap UI'],
     // Visual config
-    bg: '#0d1a0d',
-    accentColor: '#B6F542',
+    bg: '#080E0E',
+    accentColor: '#22D3EE',
     uiType: 'map',
   },
   {
@@ -38,8 +38,8 @@ const featured = [
     architecture: 'Python application using OpenCV for camera input, YOLOv8 for object detection, Tesseract for OCR, and a face recognition module. All outputs are converted to speech via a TTS engine.',
     contribution: 'Sole developer — integrated four independent AI/ML libraries into a single real-time pipeline and designed the accessibility-first interaction model.',
     features: ['Real-time object detection with YOLO', 'Text recognition via Tesseract OCR', 'Face recognition capability', 'Text-to-speech voice output', 'Designed for accessibility'],
-    bg: '#0a0f1a',
-    accentColor: '#B6F542',
+    bg: '#080C14',
+    accentColor: '#22D3EE',
     uiType: 'vision',
   },
   {
@@ -56,8 +56,8 @@ const featured = [
     architecture: 'React frontend communicates with an Express.js REST API backed by MongoDB Atlas. Component-based UI with React Router for navigation between dashboard views.',
     contribution: 'Sole developer — built the full MERN stack from scratch including database schema design, REST API, and the React dashboard UI.',
     features: ['Trip itinerary management', 'Route planning and optimization', 'Expense tracking dashboard', 'Travel recommendations', 'Full MERN stack architecture'],
-    bg: '#0f0f1a',
-    accentColor: '#B6F542',
+    bg: '#0A0C14',
+    accentColor: '#22D3EE',
     uiType: 'dashboard',
   },
   {
@@ -74,8 +74,8 @@ const featured = [
     architecture: 'YOLOv8 model runs on edge hardware for low-latency inference. FastAPI serves the detection results to a web dashboard. Alert system triggers audio notifications in Tamil and English.',
     contribution: 'Sole developer — trained and deployed the detection model, built the FastAPI backend, implemented the multilingual alert system, and designed the analytics dashboard.',
     features: ['YOLOv8 real-time wildlife detection', 'Edge AI deployment (low latency)', 'Multilingual alerts — Tamil & English', 'Real-time siren & voice notifications', 'Analytics dashboard for incident tracking'],
-    bg: '#1a0f0a',
-    accentColor: '#B6F542',
+    bg: '#0C0C10',
+    accentColor: '#22D3EE',
     uiType: 'detection',
   },
 ]
@@ -105,10 +105,10 @@ function MapVisual({ title, accent }) {
     <svg width="100%" height="100%" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block' }}>
       {/* Map grid */}
       {[0,1,2,3,4,5].map(r => (
-        <line key={`h${r}`} x1="0" y1={r*60} x2="480" y2={r*60} stroke="rgba(182,245,66,0.06)" strokeWidth="1"/>
+        <line key={`h${r}`} x1="0" y1={r*60} x2="480" y2={r*60} stroke="rgba(34,211,238,0.06)" strokeWidth="1"/>
       ))}
       {[0,1,2,3,4,5,6,7].map(c => (
-        <line key={`v${c}`} x1={c*70} y1="0" x2={c*70} y2="320" stroke="rgba(182,245,66,0.06)" strokeWidth="1"/>
+        <line key={`v${c}`} x1={c*70} y1="0" x2={c*70} y2="320" stroke="rgba(34,211,238,0.06)" strokeWidth="1"/>
       ))}
       {/* Roads */}
       <path d="M0 160 Q120 140 240 160 Q360 180 480 160" stroke="rgba(255,255,255,0.12)" strokeWidth="8" fill="none"/>
@@ -128,7 +128,7 @@ function MapVisual({ title, accent }) {
       <circle cx="240" cy="160" r="5" fill="rgba(255,255,255,0.5)"/>
       <circle cx="240" cy="160" r="10" fill="rgba(255,255,255,0.08)"/>
       {/* UI panel */}
-      <rect x="16" y="16" width="140" height="56" rx="2" fill="rgba(10,10,10,0.85)" stroke="rgba(182,245,66,0.2)" strokeWidth="1"/>
+      <rect x="16" y="16" width="140" height="56" rx="2" fill="rgba(8,9,12,0.85)" stroke="rgba(34,211,238,0.25)" strokeWidth="1"/>
       <text x="28" y="36" fill={accent} fontSize="8" fontFamily="monospace" opacity="0.8">SMART CITY NAVIGATOR</text>
       <text x="28" y="52" fill="rgba(255,255,255,0.4)" fontSize="7" fontFamily="monospace">Leaflet.js · OpenRouteService</text>
       <text x="28" y="64" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">Django · MongoDB</text>
@@ -197,7 +197,7 @@ function DashboardVisual({ accent }) {
       {bars.map((h, i) => (
         <g key={i}>
           <rect x={60 + i*42} y={220 - h*0.7} width="28" height={h*0.7} rx="1"
-            fill={i === 3 ? accent : 'rgba(182,245,66,0.2)'} opacity={i===3?0.9:0.7}/>
+            fill={i === 3 ? accent : 'rgba(34,211,238,0.18)'} opacity={i===3?0.9:0.7}/>
         </g>
       ))}
       <line x1="52" y1="220" x2="360" y2="220" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
@@ -255,7 +255,7 @@ function DetectionVisual({ accent }) {
       <text x="32" y="234" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">INCIDENTS THIS WEEK</text>
       {[8,3,12,5,9,14,6].map((h,i) => (
         <rect key={i} x={32+i*56} y={290-h*3} width="36" height={h*3} rx="1"
-          fill={i===5?accent:'rgba(182,245,66,0.25)'} opacity={i===5?0.9:0.7}/>
+          fill={i===5?accent:'rgba(34,211,238,0.2)'} opacity={i===5?0.9:0.7}/>
       ))}
       <text x="380" y="290" fill={accent} fontSize="7" fontFamily="monospace" opacity="0.7">YOLOv8 · FastAPI</text>
     </svg>
@@ -273,7 +273,7 @@ function ProjectVisual({ project }) {
       {/* Index watermark */}
       <span
         className="absolute bottom-3 right-4 font-black leading-none select-none pointer-events-none"
-        style={{ fontSize: '5rem', color: 'rgba(182,245,66,0.05)' }}
+        style={{ fontSize: '5rem', color: 'rgba(34,211,238,0.05)' }}
       >
         {project.index}
       </span>
@@ -489,7 +489,7 @@ export default function Projects() {
                   {/* Lime overlay on hover */}
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
-                    style={{ background: 'rgba(182,245,66,0.04)', mixBlendMode: 'screen' }}
+                    style={{ background: 'rgba(34,211,238,0.04)', mixBlendMode: 'screen' }}
                   />
                   {/* "No screenshot" notice */}
                   <div
