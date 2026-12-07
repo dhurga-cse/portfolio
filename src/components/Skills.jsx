@@ -19,14 +19,14 @@ const categories = [
     ],
   },
   {
-    label: '02', title: 'Frontend',
+    label: '02', title: 'Frontend Development',
     skills: [
       { name: 'React.js', icon: <FaReact /> }, { name: 'HTML', icon: <FaHtml5 /> },
       { name: 'CSS', icon: <FaCss3Alt /> }, { name: 'Tailwind CSS', icon: <SiTailwindcss /> },
     ],
   },
   {
-    label: '03', title: 'Backend',
+    label: '03', title: 'Backend Development',
     skills: [
       { name: 'Node.js', icon: <FaNodeJs /> }, { name: 'Express.js', icon: <SiExpress /> },
       { name: 'Django', icon: <SiDjango /> }, { name: 'Flask', icon: <SiFlask /> },
@@ -34,14 +34,14 @@ const categories = [
     ],
   },
   {
-    label: '04', title: 'Database',
+    label: '04', title: 'Databases',
     skills: [
       { name: 'MongoDB', icon: <SiMongodb /> }, { name: 'MySQL', icon: <SiMysql /> },
       { name: 'PostgreSQL', icon: <SiPostgresql /> },
     ],
   },
   {
-    label: '05', title: 'Tools',
+    label: '05', title: 'Developer Tools',
     skills: [
       { name: 'Git', icon: <FaGitAlt /> }, { name: 'GitHub', icon: <FaGithub /> },
       { name: 'VS Code', icon: <VscVscode /> }, { name: 'Postman', icon: <SiPostman /> },
@@ -70,12 +70,12 @@ function SkillCard({ label, title, skills, index }) {
         borderRight: '1px solid var(--border)',
         borderBottom: '1px solid var(--border)',
       }}
-      whileHover={{ background: 'var(--bg-4)' }}
+      whileHover={{ background: 'var(--bg-4)', borderColor: 'var(--cyan-border)' }}
       transition={{ duration: 0.15 }}
     >
       <div className="flex items-start justify-between">
         <p className="text-sm font-semibold" style={{ color: 'var(--text)' }}>{title}</p>
-        <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>{label}</span>
+        <span className="font-mono text-xs" style={{ color: 'var(--cyan)', opacity: 0.6 }}>{label}</span>
       </div>
       <div className="h-px w-full" style={{ background: 'var(--border)' }} />
       <div className="flex flex-col gap-2.5">
@@ -89,14 +89,14 @@ function SkillCard({ label, title, skills, index }) {
             {icon ? (
               <span
                 className="text-base w-5 flex-shrink-0 transition-colors duration-150"
-                style={{ color: hovered === name ? 'var(--lime)' : 'var(--text-faint)' }}
+                style={{ color: hovered === name ? 'var(--cyan)' : 'var(--text-faint)' }}
               >
                 {icon}
               </span>
             ) : (
               <span
                 className="w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors duration-150"
-                style={{ background: hovered === name ? 'var(--lime)' : 'var(--text-faint)' }}
+                style={{ background: hovered === name ? 'var(--cyan)' : 'var(--text-faint)' }}
               />
             )}
             <span
@@ -128,13 +128,13 @@ export default function Skills() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16"
         >
           <div>
-            <motion.p variants={fadeUp} className="label mb-4">Tech Stack</motion.p>
+            <motion.p variants={fadeUp} className="label mb-4">02 / Technical Expertise</motion.p>
             <motion.h2 variants={fadeUp} className="section-title">
-              Skills &amp; <br /><span style={{ color: 'var(--lime)' }}>Technologies</span>
+              Technologies I <span style={{ color: 'var(--cyan)' }}>work with.</span>
             </motion.h2>
           </div>
           <motion.p variants={fadeUp} className="text-sm max-w-xs" style={{ color: 'var(--text-faint)' }}>
-            Tools and technologies I use to build production-grade software.
+            Tools, languages and technologies I use to build practical digital experiences.
           </motion.p>
         </motion.div>
 

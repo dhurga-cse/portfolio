@@ -35,8 +35,10 @@ export default function Internship() {
           initial="hidden"
           animate={left.inView ? 'visible' : 'hidden'}
         >
-          <motion.p variants={fadeIn} className="label mb-4">Experience</motion.p>
-          <motion.h2 variants={fadeUp} className="section-title mb-16">Internship</motion.h2>
+          <motion.p variants={fadeIn} className="label mb-4">03 / Experience</motion.p>
+          <motion.h2 variants={fadeUp} className="section-title mb-16">
+            Internship <span style={{ color: 'var(--cyan)' }}>Experience.</span>
+          </motion.h2>
         </motion.div>
 
         <div style={{ borderTop: '1px solid var(--border)' }}>
@@ -52,7 +54,7 @@ export default function Internship() {
               style={{ borderRight: '1px solid var(--border)' }}
             >
               <motion.div variants={fadeUp}>
-                <p className="font-mono text-xs tracking-[0.2em] uppercase mb-1" style={{ color: 'var(--lime)' }}>
+                <p className="font-mono text-xs tracking-[0.2em] uppercase mb-1" style={{ color: 'var(--cyan)' }}>
                   {internship.period}
                 </p>
                 <p className="text-xs" style={{ color: 'var(--text-faint)' }}>Duration: 1 Month</p>
@@ -68,7 +70,7 @@ export default function Internship() {
                   onClick={() => setModal(true)}
                   className="flex items-center gap-2 text-xs font-mono mt-2 transition-colors w-fit"
                   style={{ color: 'var(--text-faint)' }}
-                  whileHover={{ color: 'var(--lime)', x: 2 }}
+                  whileHover={{ color: 'var(--cyan)', x: 2 }}
                 >
                   <HiBadgeCheck className="text-sm" /> View Certificate
                 </motion.button>
@@ -89,7 +91,7 @@ export default function Internship() {
               <motion.div
                 variants={{ hidden: { width: 0 }, visible: { width: 40, transition: { duration: 0.5, delay: 0.2 } } }}
                 className="h-0.5 mb-6"
-                style={{ background: 'var(--lime)' }}
+                style={{ background: 'var(--cyan)' }}
               />
               <motion.p variants={fadeUp} className="text-base leading-relaxed mb-10" style={{ color: 'var(--text-muted)' }}>
                 {internship.description}
@@ -100,7 +102,7 @@ export default function Internship() {
                 <div className="flex flex-col gap-3">
                   {internship.responsibilities.map((r) => (
                     <motion.div key={r} variants={slideRight} className="flex items-start gap-3">
-                      <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--lime)' }} />
+                      <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
                       <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{r}</p>
                     </motion.div>
                   ))}
@@ -116,7 +118,7 @@ export default function Internship() {
                       variants={fadeIn}
                       className="font-mono text-xs px-3 py-1.5 transition-colors duration-150 cursor-default"
                       style={{ border: '1px solid var(--border-md)', color: 'var(--text-muted)' }}
-                      whileHover={{ borderColor: 'var(--lime)', color: 'var(--lime)' }}
+                      whileHover={{ borderColor: 'var(--cyan)', color: 'var(--cyan)' }}
                     >
                       {t}
                     </motion.span>
@@ -132,7 +134,6 @@ export default function Internship() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: 'rgba(0,0,0,0.92)' }}
           onClick={() => setModal(false)}
@@ -144,11 +145,7 @@ export default function Internship() {
             className="relative max-w-3xl w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              onClick={() => setModal(false)}
-              className="absolute -top-10 right-0 text-xl transition-colors"
-              style={{ color: 'var(--text-muted)' }}
-            >
+            <button onClick={() => setModal(false)} className="absolute -top-10 right-0 text-xl" style={{ color: 'var(--text-muted)' }}>
               <FaTimes />
             </button>
             <img src={internship.certificate} alt="Internship Certificate" className="w-full" style={{ border: '1px solid var(--border)' }} />

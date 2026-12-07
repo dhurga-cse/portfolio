@@ -44,7 +44,7 @@ function CertCategory({ label, items, onView, defaultCollapsed }) {
       animate={inView ? 'visible' : 'hidden'}
     >
       <motion.div variants={fadeIn} className="flex items-center gap-4 mb-6">
-        <span className="font-mono text-xs tracking-widest uppercase" style={{ color: 'var(--lime)' }}>{label}</span>
+        <span className="font-mono text-xs tracking-widest uppercase" style={{ color: 'var(--cyan)' }}>{label}</span>
         <div className="flex-1" style={{ height: '1px', background: 'var(--border)' }} />
         <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>{items.length}</span>
       </motion.div>
@@ -61,11 +61,11 @@ function CertCategory({ label, items, onView, defaultCollapsed }) {
           >
             <div className="flex items-center gap-4">
               <HiBadgeCheck
-                className="text-base flex-shrink-0 transition-colors duration-150 group-hover:text-[var(--lime)]"
+                className="text-base flex-shrink-0 transition-colors duration-150 group-hover:text-[#22D3EE]"
                 style={{ color: 'var(--text-faint)' }}
               />
               <div>
-                <p className="text-sm font-semibold transition-colors duration-150 group-hover:text-[var(--lime)]" style={{ color: 'var(--text)' }}>
+                <p className="text-sm font-semibold transition-colors duration-150 group-hover:text-[#22D3EE]" style={{ color: 'var(--text)' }}>
                   {title}
                 </p>
                 <p className="font-mono text-xs mt-0.5" style={{ color: 'var(--text-faint)' }}>
@@ -73,7 +73,7 @@ function CertCategory({ label, items, onView, defaultCollapsed }) {
                 </p>
               </div>
             </div>
-            <span className="font-mono text-xs transition-colors duration-150 group-hover:text-[var(--lime)] ml-8" style={{ color: 'var(--text-faint)' }}>
+            <span className="font-mono text-xs transition-colors duration-150 group-hover:text-[#22D3EE] ml-8" style={{ color: 'var(--text-faint)' }}>
               View{Array.isArray(certificate) ? ' (2)' : ''} →
             </span>
           </motion.div>
@@ -84,7 +84,7 @@ function CertCategory({ label, items, onView, defaultCollapsed }) {
               onClick={() => setExpanded(!expanded)}
               className="font-mono text-xs transition-colors flex items-center gap-2"
               style={{ color: 'var(--text-faint)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
               onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
             >
               {expanded ? `− Show less` : `+ Show ${items.length - 3} more`}
@@ -111,8 +111,8 @@ export default function Certificates() {
           initial="hidden"
           animate={header.inView ? 'visible' : 'hidden'}
         >
-          <motion.p variants={fadeIn} className="label mb-4">Credentials</motion.p>
-          <motion.h2 variants={fadeUp} className="section-title mb-16">Certificates</motion.h2>
+          <motion.p variants={fadeIn} className="label mb-4">06 / Certificates</motion.p>
+          <motion.h2 variants={fadeUp} className="section-title mb-16">Certificates<span style={{ color: 'var(--cyan)' }}>.</span></motion.h2>
         </motion.div>
 
         <div className="flex flex-col gap-12">

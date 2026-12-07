@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiMenuAlt3, HiX } from 'react-icons/hi'
+import { HiMenuAlt3, HiX, HiDownload } from 'react-icons/hi'
 
 const links = [
+  { label: 'Home',         id: 'hero' },
   { label: 'About',        id: 'about' },
   { label: 'Experience',   id: 'internship' },
   { label: 'Projects',     id: 'projects' },
@@ -19,7 +20,6 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
-      // Active section tracking
       const offsets = links.map(({ id }) => {
         const el = document.getElementById(id)
         return el ? { id, top: el.getBoundingClientRect().top } : null
@@ -31,7 +31,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Lock body scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -46,41 +45,41 @@ export default function Navbar() {
     <header
       className="fixed top-0 w-full z-50 transition-all duration-300"
       style={{
-        background: scrolled ? 'rgba(8,9,12,0.96)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
+        background: scrolled ? 'rgba(8,9,12,0.96)' : 'rgba(8,9,12,0.7)',
+        backdropFilter: 'blur(20px)',
+        borderBottom: '1px solid var(--border)',
       }}
     >
-      <nav className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 lg:px-24 py-5 flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 lg:px-24 py-4 flex items-center justify-between">
 
         {/* Logo */}
         <motion.button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="font-mono text-sm font-semibold tracking-widest"
-          style={{ color: 'var(--lime)' }}
-          whileHover={{ scale: 1.05 }}
+          className="font-bold text-base tracking-tight"
+          style={{ color: 'var(--cyan)' }}
+          whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
         >
-          DG.
+          Dhurga G.
         </motion.button>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-7">
           {links.map(({ label, id }) => (
             <li key={id}>
               <button
                 onClick={() => scrollTo(id)}
-                className="relative text-xs font-mono tracking-widest uppercase transition-colors duration-200"
-                style={{ color: active === id ? 'var(--lime)' : 'var(--text-muted)' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
-                onMouseLeave={e => e.currentTarget.style.color = active === id ? 'var(--lime)' : 'var(--text-muted)'}
+                className="relative text-xs font-medium tracking-wide transition-colors duration-200"
+                style={{ color: active === id ? 'var(--cyan)' : 'var(--text-muted)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
+                onMouseLeave={e => e.currentTarget.style.color = active === id ? 'var(--cyan)' : 'var(--text-muted)'}
               >
                 {label}
                 {active === id && (
                   <motion.span
                     layoutId="nav-indicator"
                     className="absolute -bottom-1 left-0 right-0 h-px"
-                    style={{ background: 'var(--lime)' }}
+                    style={{ background: 'var(--cyan)' }}
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -89,20 +88,21 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA + hamburger */}
+        {/* Resume CTA + hamburger */}
         <div className="flex items-center gap-4">
           <motion.a
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="hidden md:inline-flex btn-lime text-xs tracking-widest"
-            whileHover={{ y: -1 }}
+            className="hidden lg:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200"
+            style={{ border: '1px solid var(--cyan)', color: 'var(--cyan)' }}
+            whileHover={{ background: 'rgba(34,211,238,0.1)', y: -1 }}
             whileTap={{ scale: 0.97 }}
           >
-            Resume
+            <HiDownload /> Resume
           </motion.a>
           <button
-            className="md:hidden text-xl transition-colors p-1"
+            className="lg:hidden text-xl transition-colors p-1"
             style={{ color: 'var(--text-muted)' }}
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
@@ -131,7 +131,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden"
+            className="lg:hidden overflow-hidden"
             style={{ background: 'rgba(8,9,12,0.98)', borderTop: '1px solid var(--border)' }}
           >
             <div className="px-5 pb-8 pt-4 flex flex-col gap-1">
@@ -142,9 +142,9 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.04, duration: 0.25 }}
                   onClick={() => scrollTo(id)}
-                  className="text-left py-3.5 text-sm font-mono tracking-widest uppercase transition-colors"
+                  className="text-left py-3.5 text-sm font-medium tracking-wide transition-colors"
                   style={{
-                    color: active === id ? 'var(--lime)' : 'var(--text-muted)',
+                    color: active === id ? 'var(--cyan)' : 'var(--text-muted)',
                     borderBottom: '1px solid var(--border)',
                   }}
                 >
@@ -161,9 +161,10 @@ export default function Navbar() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-lime mt-5 text-xs tracking-widest justify-center"
+                className="mt-5 flex items-center justify-center gap-2 py-3 text-sm font-semibold transition-all"
+                style={{ border: '1px solid var(--cyan)', color: 'var(--cyan)' }}
               >
-                Download Resume
+                <HiDownload /> Download Resume
               </motion.a>
             </div>
           </motion.div>

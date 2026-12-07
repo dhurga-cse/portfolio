@@ -311,7 +311,7 @@ function ProjectModal({ project, onClose }) {
           {/* Header */}
           <div className="flex items-start justify-between p-8 pb-6" style={{ borderBottom: '1px solid var(--border)' }}>
             <div>
-              <p className="font-mono text-xs mb-2" style={{ color: 'var(--lime)' }}>{project.index} · {project.year}</p>
+              <p className="font-mono text-xs mb-2" style={{ color: 'var(--cyan)' }}>{project.index} · {project.year}</p>
               <h3 className="text-2xl font-black" style={{ color: 'var(--text)' }}>{project.title}</h3>
               <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{project.tagline}</p>
             </div>
@@ -319,7 +319,7 @@ function ProjectModal({ project, onClose }) {
               onClick={onClose}
               className="text-xl ml-4 flex-shrink-0 transition-colors"
               style={{ color: 'var(--text-faint)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
               onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
             >
               <FaTimes />
@@ -346,7 +346,7 @@ function ProjectModal({ project, onClose }) {
               <div className="flex flex-col gap-2.5">
                 {project.features.map((f) => (
                   <div key={f} className="flex items-start gap-3">
-                    <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--lime)' }} />
+                    <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--cyan)' }} />
                     <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{f}</p>
                   </div>
                 ))}
@@ -356,7 +356,7 @@ function ProjectModal({ project, onClose }) {
               <p className="label mb-4">Technologies</p>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
-                  <span key={t} className="font-mono text-xs px-3 py-1.5" style={{ border: '1px solid var(--lime-border)', color: 'var(--lime)' }}>
+                  <span key={t} className="font-mono text-xs px-3 py-1.5" style={{ border: '1px solid var(--cyan-border)', color: 'var(--cyan)' }}>
                     {t}
                   </span>
                 ))}
@@ -375,7 +375,7 @@ function ProjectModal({ project, onClose }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold transition-colors btn-ghost"
                 style={{ color: 'var(--text-muted)' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
                 onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
               >
                 <FaGithub /> View on GitHub <FaArrowRight className="text-xs" />
@@ -429,9 +429,9 @@ export default function Projects() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16"
         >
           <div>
-            <motion.p variants={fadeIn} className="label mb-4">Work</motion.p>
+            <motion.p variants={fadeIn} className="label mb-4">04 / Featured Projects</motion.p>
             <motion.h2 variants={fadeUp} className="section-title">
-              Featured<br /><span style={{ color: 'var(--lime)' }}>Projects</span>
+              Featured <span style={{ color: 'var(--cyan)' }}>Projects.</span>
             </motion.h2>
           </div>
           <motion.div variants={fadeUp} className="relative w-full md:w-56">
@@ -441,7 +441,7 @@ export default function Projects() {
               placeholder="Search projects..."
               className="w-full px-4 py-2.5 text-sm outline-none font-mono pr-8"
               style={{ background: 'var(--bg-3)', border: '1px solid var(--border-md)', color: 'var(--text)' }}
-              onFocus={e => e.target.style.borderColor = 'var(--lime)'}
+              onFocus={e => e.target.style.borderColor = 'var(--cyan)'}
               onBlur={e => e.target.style.borderColor = 'var(--border-md)'}
             />
             {search && (
@@ -511,16 +511,16 @@ export default function Projects() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <span className="font-mono text-xs" style={{ color: 'var(--lime)' }}>{project.index}</span>
+                      <span className="font-mono text-xs" style={{ color: 'var(--cyan)' }}>{project.index}</span>
                       <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>{project.year}</span>
                     </div>
                     <h3
-                      className="text-2xl md:text-3xl font-black mb-2 transition-colors duration-200 group-hover:text-[var(--lime)]"
+                      className="text-2xl md:text-3xl font-black mb-2 transition-colors duration-200 group-hover:text-[#22D3EE]"
                       style={{ color: 'var(--text)', lineHeight: 1.1 }}
                     >
                       {project.title}
                     </h3>
-                    <p className="text-sm mb-6 font-mono" style={{ color: 'var(--lime)' }}>{project.tagline}</p>
+                    <p className="text-sm mb-6 font-mono" style={{ color: 'var(--cyan)' }}>{project.tagline}</p>
                     <p className="text-sm leading-relaxed mb-8" style={{ color: 'var(--text-muted)' }}>
                       {project.description}
                     </p>
@@ -533,7 +533,7 @@ export default function Projects() {
                     </div>
                   </div>
                   <div className="flex items-center gap-6 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
-                    <button className="flex items-center gap-2 text-xs font-mono transition-colors" style={{ color: 'var(--lime)' }}>
+                    <button className="flex items-center gap-2 text-xs font-mono transition-colors" style={{ color: 'var(--cyan)' }}>
                       View Details <FaArrowRight className="text-xs" />
                     </button>
                     <a
@@ -543,7 +543,7 @@ export default function Projects() {
                       className="flex items-center gap-2 text-xs font-mono transition-colors"
                       style={{ color: 'var(--text-faint)' }}
                       onClick={e => e.stopPropagation()}
-                      onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+                      onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
                       onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
                     >
                       <FaGithub /> GitHub
@@ -570,7 +570,7 @@ export default function Projects() {
                 onClick={() => setShowAll(!showAll)}
                 className="flex items-center gap-2 font-mono text-xs transition-colors"
                 style={{ color: 'var(--text-faint)' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
                 onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
               >
                 {showAll ? <><FaChevronUp /> Collapse</> : <><FaChevronDown /> Show All</>}
@@ -610,7 +610,7 @@ export default function Projects() {
                     rel="noreferrer"
                     className="flex items-center gap-2 text-xs font-mono transition-colors self-start mt-auto pt-4"
                     style={{ color: 'var(--text-faint)', borderTop: '1px solid var(--border)', width: '100%' }}
-                    onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+                    onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
                     onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
                   >
                     <FaGithub /> GitHub

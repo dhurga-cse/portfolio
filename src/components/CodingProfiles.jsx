@@ -30,7 +30,7 @@ function Stars({ count }) {
   return (
     <span className="flex gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <FaStar key={i} className="text-xs" style={{ color: i < count ? 'var(--lime)' : 'var(--border-md)' }} />
+        <FaStar key={i} className="text-xs" style={{ color: i < count ? 'var(--cyan)' : 'var(--border-md)' }} />
       ))}
     </span>
   )
@@ -50,9 +50,9 @@ export default function CodingProfiles() {
           initial="hidden"
           animate={header.inView ? 'visible' : 'hidden'}
         >
-          <motion.p variants={fadeIn} className="label mb-4">Competitive Programming</motion.p>
+          <motion.p variants={fadeIn} className="label mb-4">07 / Coding Profiles</motion.p>
           <motion.h2 variants={fadeUp} className="section-title mb-4">
-            Coding<br /><span style={{ color: 'var(--lime)' }}>Profiles</span>
+            Coding <span style={{ color: 'var(--cyan)' }}>Profiles.</span>
           </motion.h2>
           <motion.p variants={fadeUp} className="font-mono text-sm mb-16" style={{ color: 'var(--text-faint)' }}>
             2260+ problems solved across all platforms
@@ -76,18 +76,16 @@ export default function CodingProfiles() {
               rel="noreferrer"
               className="group p-8 flex flex-col gap-6 transition-colors"
               style={{ background: 'var(--bg-3)', borderRight: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
-              whileHover={{ background: 'var(--bg-4)' }}
+              whileHover={{ background: 'var(--bg-4)', borderColor: 'var(--cyan-border)' }}
               transition={{ duration: 0.15 }}
             >
               <div className="flex items-start justify-between">
                 <Icon className="text-2xl" style={{ color: 'var(--text-faint)' }} />
-                <motion.span whileHover={{ x: 3 }} transition={{ duration: 0.15 }}>
-                  <FaArrowRight className="text-xs" style={{ color: 'var(--text-faint)' }} />
-                </motion.span>
+                <FaArrowRight className="text-xs" style={{ color: 'var(--text-faint)' }} />
               </div>
 
               <div className="flex flex-col gap-1">
-                <p className="text-4xl font-black tracking-tight" style={{ color: 'var(--lime)' }}>{stat}</p>
+                <p className="text-4xl font-black tracking-tight" style={{ color: 'var(--cyan)' }}>{stat}</p>
                 <p className="font-mono text-xs tracking-widest uppercase" style={{ color: 'var(--text-faint)' }}>{label}</p>
               </div>
 
@@ -104,7 +102,7 @@ export default function CodingProfiles() {
                     ))}
                   </div>
                 ) : badges ? (
-                  <p className="text-xs font-mono" style={{ color: 'var(--lime)', opacity: 0.8 }}>{badges}</p>
+                  <p className="text-xs font-mono" style={{ color: 'var(--cyan)', opacity: 0.8 }}>{badges}</p>
                 ) : null}
               </div>
             </motion.a>

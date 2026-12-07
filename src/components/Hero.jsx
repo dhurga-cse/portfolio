@@ -1,195 +1,171 @@
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { FaGithub, FaLinkedin, FaArrowRight } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaDownload, FaArrowRight } from 'react-icons/fa'
 import { HiMail } from 'react-icons/hi'
 import { stagger, fadeUp, fadeIn, slideRight } from '../hooks/useMotion'
 
-/* ── Animated dot-grid canvas ── */
-function GridCanvas() {
-  const canvasRef = useRef(null)
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    let animId, w, h, tick = 0
-    const resize = () => {
-      w = canvas.width  = canvas.offsetWidth
-      h = canvas.height = canvas.offsetHeight
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h)
-      const spacing = 48
-      const cols = Math.ceil(w / spacing)
-      const rows = Math.ceil(h / spacing)
-      tick += 0.008
-      for (let r = 0; r <= rows; r++) {
-        for (let c = 0; c <= cols; c++) {
-          const dist = Math.sqrt(Math.pow(c - cols, 2) + Math.pow(r, 2))
-          const alpha = 0.04 + 0.06 * Math.abs(Math.sin(dist * 0.4 - tick))
-          ctx.beginPath()
-          ctx.arc(c * spacing, r * spacing, 1, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(34,211,238,${alpha})`
-          ctx.fill()
-        }
-      }
-      animId = requestAnimationFrame(draw)
-    }
-    draw()
-    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', resize) }
-  }, [])
+const socialLinks = [
+  { href: 'https://github.com/dhurga-cse',                   icon: FaGithub,   label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/dhurga-g-21932b328/', icon: FaLinkedin, label: 'LinkedIn' },
+  { href: 'mailto:dhurga.g2024cse@sece.ac.in',              icon: HiMail,     label: 'Email' },
+]
+
+function HeroVisual() {
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ opacity: 0.55 }}
-    />
+    <div className="relative w-full h-full flex items-center justify-center">
+      {/* Cyan geometric background */}
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        {/* Outer ring */}
+        <circle cx="250" cy="250" r="220" fill="none" stroke="rgba(34,211,238,0.08)" strokeWidth="1"/>
+        <circle cx="250" cy="250" r="180" fill="none" stroke="rgba(34,211,238,0.06)" strokeWidth="1"/>
+        {/* Arc segments */}
+        <path d="M 250 30 A 220 220 0 0 1 470 250" fill="none" stroke="rgba(34,211,238,0.25)" strokeWidth="1.5"/>
+        <path d="M 30 250 A 220 220 0 0 1 250 470" fill="none" stroke="rgba(34,211,238,0.15)" strokeWidth="1"/>
+        {/* Corner brackets */}
+        <line x1="60" y1="60" x2="100" y2="60" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="60" y1="60" x2="60" y2="100" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="440" y1="60" x2="400" y2="60" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="440" y1="60" x2="440" y2="100" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="60" y1="440" x2="100" y2="440" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="60" y1="440" x2="60" y2="400" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="440" y1="440" x2="400" y2="440" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        <line x1="440" y1="440" x2="440" y2="400" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5"/>
+        {/* Dots */}
+        <circle cx="250" cy="30" r="3" fill="rgba(34,211,238,0.5)"/>
+        <circle cx="470" cy="250" r="3" fill="rgba(34,211,238,0.5)"/>
+        <circle cx="250" cy="470" r="3" fill="rgba(34,211,238,0.3)"/>
+        <circle cx="30" cy="250" r="3" fill="rgba(34,211,238,0.3)"/>
+        {/* Scan lines */}
+        <line x1="80" y1="250" x2="420" y2="250" stroke="rgba(34,211,238,0.05)" strokeWidth="1"/>
+        <line x1="250" y1="80" x2="250" y2="420" stroke="rgba(34,211,238,0.05)" strokeWidth="1"/>
+        {/* Glow center */}
+        <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="rgba(34,211,238,0.12)"/>
+          <stop offset="100%" stopColor="rgba(34,211,238,0)"/>
+        </radialGradient>
+        <circle cx="250" cy="250" r="200" fill="url(#cg)"/>
+      </svg>
+
+      {/* Profile photo */}
+      <div className="relative z-10" style={{ width: 260, height: 320 }}>
+        <div
+          className="w-full h-full overflow-hidden"
+          style={{
+            border: '2px solid rgba(34,211,238,0.35)',
+            background: 'var(--bg-4)',
+            clipPath: 'polygon(0 0, 92% 0, 100% 8%, 100% 100%, 8% 100%, 0 92%)',
+          }}
+        >
+          <img
+            src="/profile.jpeg"
+            alt="Dhurga G"
+            className="w-full h-full object-cover object-top"
+            style={{ filter: 'grayscale(10%) contrast(1.05)' }}
+          />
+        </div>
+        {/* Cyan corner accent */}
+        <div
+          className="absolute top-0 right-0 w-8 h-8"
+          style={{
+            background: 'var(--cyan)',
+            clipPath: 'polygon(100% 0, 0 0, 100% 100%)',
+            opacity: 0.9,
+          }}
+        />
+        {/* Bottom label */}
+        <div
+          className="absolute -bottom-4 left-0 right-0 flex justify-center"
+        >
+          <span
+            className="font-mono text-xs tracking-widest px-4 py-1.5"
+            style={{ background: 'var(--bg-4)', border: '1px solid var(--border)', color: 'var(--cyan)' }}
+          >
+            DHURGA G · CSE
+          </span>
+        </div>
+      </div>
+    </div>
   )
 }
-
-const socialLinks = [
-  { href: 'https://github.com/dhurga-cse',                    icon: FaGithub,   label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/dhurga-g-21932b328/', icon: FaLinkedin, label: 'LinkedIn' },
-  { href: 'mailto:dhurga.g2024cse@sece.ac.in',               icon: HiMail,     label: 'Email' },
-]
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex flex-col justify-between relative overflow-hidden"
-      style={{ paddingTop: '7rem' }}
+      className="min-h-screen relative overflow-hidden flex items-center"
+      style={{ paddingTop: '5rem', background: 'var(--bg)' }}
     >
-      <GridCanvas />
-
-      {/* Lime glow */}
+      {/* Subtle radial glow top-right */}
       <div
         className="absolute top-0 right-0 pointer-events-none"
         style={{
-          width: '50vw', height: '50vh',
-          background: 'radial-gradient(circle at 90% 5%, rgba(34,211,238,0.07) 0%, transparent 60%)',
+          width: '60vw', height: '60vh',
+          background: 'radial-gradient(ellipse at 80% 10%, rgba(34,211,238,0.06) 0%, transparent 65%)',
         }}
       />
 
-      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 md:px-16 lg:px-24 flex flex-col flex-1 justify-between py-12 relative z-10">
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 md:px-16 lg:px-24 py-16 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 
-        {/* Top */}
-        <motion.div variants={stagger} initial="hidden" animate="visible">
+          {/* LEFT — text content */}
+          <motion.div variants={stagger} initial="hidden" animate="visible" className="flex flex-col gap-6">
 
-          {/* Status badge */}
-          <motion.div variants={fadeIn} className="flex items-center gap-2 mb-10">
-            <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--lime)' }} />
-            <span className="font-mono text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--text-muted)' }}>
-              Available for internships
-            </span>
-          </motion.div>
+            {/* Label */}
+            <motion.div variants={fadeIn} className="flex items-center gap-3">
+              <span className="w-2 h-px" style={{ background: 'var(--cyan)' }} />
+              <span className="font-mono text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--cyan)' }}>
+                Full Stack Developer · AI Enthusiast
+              </span>
+            </motion.div>
 
-          {/* Name */}
-          <motion.h1
-            variants={fadeUp}
-            className="font-black tracking-tight leading-[0.88] mb-6"
-            style={{ fontSize: 'clamp(3.5rem, 11vw, 10rem)', color: 'var(--text)' }}
-          >
-            DHURGA<span style={{ color: 'var(--lime)' }}> G</span>
-          </motion.h1>
-
-          {/* Role */}
-          <motion.p
-            variants={fadeUp}
-            className="font-mono text-sm tracking-[0.25em] uppercase mb-10"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Full Stack Developer&nbsp;&nbsp;|&nbsp;&nbsp;AI Enthusiast
-          </motion.p>
-
-          <motion.div variants={fadeIn} className="w-full h-px mb-10" style={{ background: 'var(--border)' }} />
-
-          {/* Headline */}
-          <motion.p
-            variants={fadeUp}
-            className="font-semibold leading-tight mb-6 max-w-3xl"
-            style={{ fontSize: 'clamp(1.3rem, 2.8vw, 2.1rem)', color: 'var(--text)' }}
-          >
-            Building useful software.{' '}
-            <span style={{ color: 'var(--lime)' }}>Exploring intelligent systems.</span>
-          </motion.p>
-
-          {/* Intro */}
-          <motion.p
-            variants={fadeUp}
-            className="text-base leading-relaxed max-w-xl"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            I'm a Computer Science Engineering student passionate about building full-stack applications and AI-powered solutions. I enjoy turning real-world problems into practical, scalable and user-friendly software.
-          </motion.p>
-        </motion.div>
-
-        {/* Bottom — CTAs + photo + socials */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
-          className="mt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-10"
-        >
-          {/* CTAs */}
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 flex-wrap">
-            <motion.button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-lime"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              View Projects <FaArrowRight className="text-xs" />
-            </motion.button>
-            <motion.a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-ghost"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              Download Resume
-            </motion.a>
-            <motion.button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-ghost"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              Contact Me
-            </motion.button>
-          </motion.div>
-
-          {/* Photo + socials */}
-          <motion.div variants={fadeIn} className="flex items-end gap-8">
-            {/* Photo */}
-            <div className="relative flex-shrink-0">
-              <motion.div
-                className="w-24 h-24 sm:w-32 sm:h-32 overflow-hidden"
-                style={{ border: '1px solid var(--border-md)' }}
-                whileHover={{ scale: 1.03 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            {/* Main heading */}
+            <motion.div variants={fadeUp}>
+              <h1
+                className="font-black leading-tight"
+                style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', color: 'var(--text)', letterSpacing: '-0.02em' }}
               >
-                <img
-                  src="/profile.jpeg"
-                  alt="Dhurga G"
-                  className="w-full h-full object-cover"
-                  style={{ filter: 'grayscale(20%)' }}
-                />
-              </motion.div>
-              {/* Lime corner accent — animated */}
-              <motion.div
-                className="absolute -bottom-1 -right-1 w-4 h-4"
-                style={{ background: 'var(--lime)' }}
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            </div>
+                Building useful<br />software.
+              </h1>
+              <h1
+                className="font-black leading-tight"
+                style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', letterSpacing: '-0.02em', color: 'var(--cyan)' }}
+              >
+                Exploring intelligent<br />systems.
+              </h1>
+            </motion.div>
 
-            {/* Socials */}
-            <motion.div variants={stagger} initial="hidden" animate="visible" className="flex flex-col gap-3 pb-1">
+            {/* Description */}
+            <motion.p
+              variants={fadeUp}
+              className="text-base leading-relaxed max-w-lg"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              I'm a Computer Science Engineering student passionate about building full-stack applications and AI-powered solutions. I enjoy turning real-world problems into practical, scalable and user-friendly software.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 pt-2">
+              <motion.button
+                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                className="btn-lime"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                View Projects <FaArrowRight className="text-xs" />
+              </motion.button>
+              <motion.a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <FaDownload className="text-xs" /> Download Resume
+              </motion.a>
+            </motion.div>
+
+            {/* Social links */}
+            <motion.div variants={stagger} className="flex items-center gap-6 pt-2">
               {socialLinks.map(({ href, icon: Icon, label }) => (
                 <motion.a
                   key={label}
@@ -199,34 +175,45 @@ export default function Hero() {
                   rel="noreferrer"
                   className="flex items-center gap-2 font-mono text-xs tracking-widest transition-colors"
                   style={{ color: 'var(--text-faint)' }}
-                  whileHover={{ x: 4, color: 'var(--lime)' }}
+                  whileHover={{ color: 'var(--cyan)', y: -1 }}
                 >
-                  <Icon /> {label}
+                  <Icon className="text-base" /> {label}
                 </motion.a>
               ))}
             </motion.div>
+
+            {/* Scroll indicator */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.4, duration: 0.6 }}
+              className="flex items-center gap-3 pt-4"
+            >
+              <motion.div
+                className="h-px"
+                style={{ background: 'var(--cyan)' }}
+                initial={{ width: 0 }}
+                animate={{ width: 32 }}
+                transition={{ delay: 1.6, duration: 0.5 }}
+              />
+              <span className="font-mono text-xs tracking-widest" style={{ color: 'var(--text-faint)' }}>
+                scroll to explore
+              </span>
+            </motion.div>
           </motion.div>
-        </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="mt-10 flex items-center gap-3"
-        >
+          {/* RIGHT — profile photo */}
           <motion.div
-            className="h-px"
-            style={{ background: 'var(--lime)' }}
-            initial={{ width: 0 }}
-            animate={{ width: 32 }}
-            transition={{ delay: 1.4, duration: 0.5 }}
-          />
-          <span className="font-mono text-xs tracking-widest" style={{ color: 'var(--text-faint)' }}>
-            scroll to explore
-          </span>
-        </motion.div>
+            variants={fadeIn}
+            initial="hidden"
+            animate="visible"
+            className="flex items-center justify-center lg:justify-end"
+            style={{ minHeight: 400 }}
+          >
+            <HeroVisual />
+          </motion.div>
 
+        </div>
       </div>
     </section>
   )

@@ -1,0 +1,11 @@
+At line:1 char:75
++ ... Achievements.jsx' -Raw; $c = $c -replace 'label mb-4", 'label mb-4">0 ...
++                                                             ~~~~~
+Unexpected token 'label' in expression or statement.
+At line:1 char:85
++ ... ", 'label mb-4">05 / Achievements'; Set-Content 'Achievements.jsx' $c
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The string is missing the terminator: ".
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 

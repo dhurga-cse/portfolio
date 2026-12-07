@@ -4,9 +4,9 @@ import { HiMail } from 'react-icons/hi'
 import { useReveal, fadeUp, fadeIn, stagger } from '../hooks/useMotion'
 
 const socials = [
-  { href: 'https://github.com/dhurga-cse',                    icon: FaGithub,   label: 'GitHub' },
+  { href: 'https://github.com/dhurga-cse',                   icon: FaGithub,   label: 'GitHub' },
   { href: 'https://www.linkedin.com/in/dhurga-g-21932b328/', icon: FaLinkedin, label: 'LinkedIn' },
-  { href: 'mailto:dhurga.g2024cse@sece.ac.in',               icon: HiMail,     label: 'Email' },
+  { href: 'mailto:dhurga.g2024cse@sece.ac.in',              icon: HiMail,     label: 'Email' },
 ]
 
 export default function Footer() {
@@ -18,16 +18,16 @@ export default function Footer() {
       variants={stagger}
       initial="hidden"
       animate={inView ? 'visible' : 'hidden'}
-      className="px-5 sm:px-8 md:px-16 lg:px-24 py-12"
-      style={{ borderTop: '1px solid var(--border)' }}
+      className="px-5 sm:px-8 md:px-16 lg:px-24 py-10"
+      style={{ borderTop: '2px solid var(--cyan)', background: 'var(--bg)' }}
     >
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
 
         <motion.div variants={fadeUp}>
-          <p className="font-mono text-sm font-semibold mb-1" style={{ color: 'var(--lime)' }}>DG.</p>
-          <p className="text-xs font-semibold mb-1" style={{ color: 'var(--text-muted)' }}>Dhurga G — Full Stack Developer</p>
+          <p className="font-bold text-base mb-0.5" style={{ color: 'var(--cyan)' }}>Dhurga G.</p>
+          <p className="text-xs font-medium mb-1" style={{ color: 'var(--text-muted)' }}>Full Stack Developer</p>
           <p className="text-xs" style={{ color: 'var(--text-faint)' }}>
-            © {new Date().getFullYear()} Dhurga G. Built with React &amp; Node.js.
+            © {new Date().getFullYear()} Dhurga G. Built with React & Node.js.
           </p>
         </motion.div>
 
@@ -41,7 +41,7 @@ export default function Footer() {
               aria-label={label}
               className="text-lg transition-colors"
               style={{ color: 'var(--text-faint)' }}
-              whileHover={{ color: 'var(--lime)', y: -2 }}
+              whileHover={{ color: 'var(--cyan)', y: -2 }}
               transition={{ duration: 0.15 }}
             >
               <Icon />
@@ -51,7 +51,7 @@ export default function Footer() {
             href="/admin"
             className="font-mono text-xs transition-colors"
             style={{ color: 'var(--text-faint)' }}
-            whileHover={{ color: 'var(--lime)' }}
+            whileHover={{ color: 'var(--cyan)' }}
           >
             Admin
           </motion.a>

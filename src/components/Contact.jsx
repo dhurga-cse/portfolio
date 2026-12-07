@@ -52,12 +52,12 @@ export default function Contact() {
           initial="hidden"
           animate={left.inView ? 'visible' : 'hidden'}
         >
-          <motion.p variants={fadeIn} className="label mb-4">Contact</motion.p>
+          <motion.p variants={fadeIn} className="label mb-4">08 / Get In Touch</motion.p>
           <motion.h2 variants={fadeUp} className="section-title mb-4">
-            Let's Work<br /><span style={{ color: 'var(--cyan)' }}>Together</span>
+            Contact <span style={{ color: 'var(--cyan)' }}>Me.</span>
           </motion.h2>
           <motion.p variants={fadeUp} className="text-base mb-16 max-w-lg" style={{ color: 'var(--text-muted)' }}>
-            Open to internships, collaborations, and interesting projects. Reach out and I'll get back to you.
+            Let's build something amazing together!
           </motion.p>
         </motion.div>
 

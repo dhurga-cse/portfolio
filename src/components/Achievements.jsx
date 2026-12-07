@@ -63,8 +63,8 @@ export default function Achievements() {
           initial="hidden"
           animate={header.inView ? 'visible' : 'hidden'}
         >
-          <motion.p variants={fadeIn} className="label mb-4">Recognition</motion.p>
-          <motion.h2 variants={fadeUp} className="section-title mb-16">Achievements</motion.h2>
+          <motion.p variants={fadeIn} className="label mb-4">05 / Achievements</motion.p>
+          <motion.h2 variants={fadeUp} className="section-title mb-16">My <span style={{ color: 'var(--cyan)' }}>Achievements.</span></motion.h2>
         </motion.div>
 
         <motion.div
