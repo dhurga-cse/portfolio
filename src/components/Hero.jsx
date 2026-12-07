@@ -28,16 +28,10 @@ export default function Hero() {
         {/* Main heading — editorial large type */}
         <div className="mb-8">
           <h1
-            className="font-black leading-[0.9] tracking-tight mb-4"
+            className="font-black leading-[0.9] tracking-tight"
             style={{ fontSize: 'clamp(3.5rem, 10vw, 9rem)', color: 'var(--text)' }}
           >
-            Dhurga
-          </h1>
-          <h1
-            className="font-black leading-[0.9] tracking-tight"
-            style={{ fontSize: 'clamp(3.5rem, 10vw, 9rem)', color: 'var(--lime)' }}
-          >
-            Ganesan
+            Dhurga<span style={{ color: 'var(--lime)' }}>.</span>
           </h1>
         </div>
 
