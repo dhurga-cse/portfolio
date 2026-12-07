@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { FaGithub, FaTimes, FaArrowRight, FaChevronDown, FaChevronUp } from 'react-icons/fa'
 import { fetchProjects } from '../services/api'
+import { useReveal, fadeUp, fadeIn, stagger } from '../hooks/useMotion'
 
-/* ─── Project data ─────────────────────────────────────────── */
 const featured = [
   {
     id: 'smart-city',
@@ -16,7 +17,10 @@ const featured = [
     problem: 'Urban navigation tools often lack accessibility features and real-time route optimization for diverse user needs.',
     solution: 'Built a Django web application integrating Leaflet.js maps with OpenRouteService API to provide intelligent, accessible route planning.',
     features: ['Real-time route mapping with Leaflet.js', 'Accessibility-aware navigation options', 'Location-based information overlay', 'OpenRouteService API integration', 'Responsive Bootstrap UI'],
-    accent: '#B6F542',
+    // Visual config
+    bg: '#0d1a0d',
+    accentColor: '#B6F542',
+    uiType: 'map',
   },
   {
     id: 'seespeak',
@@ -30,7 +34,9 @@ const featured = [
     problem: 'Visually impaired individuals face significant barriers in independently interpreting their physical environment.',
     solution: 'Combined YOLO object detection, Tesseract OCR for text recognition, and TTS output into a unified assistive pipeline.',
     features: ['Real-time object detection with YOLO', 'Text recognition via Tesseract OCR', 'Face recognition capability', 'Text-to-speech voice output', 'Designed for accessibility'],
-    accent: '#B6F542',
+    bg: '#0a0f1a',
+    accentColor: '#B6F542',
+    uiType: 'vision',
   },
   {
     id: 'wanderwise',
@@ -44,7 +50,9 @@ const featured = [
     problem: 'Travel planning is fragmented across multiple tools — itineraries, budgets, and recommendations are rarely unified.',
     solution: 'Built a complete MERN stack application with a unified dashboard for trip planning, expense tracking, and recommendations.',
     features: ['Trip itinerary management', 'Route planning and optimization', 'Expense tracking dashboard', 'Travel recommendations', 'Full MERN stack architecture'],
-    accent: '#B6F542',
+    bg: '#0f0f1a',
+    accentColor: '#B6F542',
+    uiType: 'dashboard',
   },
   {
     id: 'ruralguard',
@@ -58,7 +66,9 @@ const featured = [
     problem: 'Rural farming communities face crop and property damage from wildlife with no affordable real-time detection system.',
     solution: 'Deployed YOLOv8 on edge hardware with FastAPI backend, multilingual alert system (Tamil/English), and analytics dashboard.',
     features: ['YOLOv8 real-time wildlife detection', 'Edge AI deployment (low latency)', 'Multilingual alerts — Tamil & English', 'Real-time siren & voice notifications', 'Analytics dashboard for incident tracking'],
-    accent: '#B6F542',
+    bg: '#1a0f0a',
+    accentColor: '#B6F542',
+    uiType: 'detection',
   },
 ]
 
@@ -81,139 +91,301 @@ const secondary = [
   },
 ]
 
-/* ─── Project preview — abstract code visual ──────────────── */
-function ProjectVisual({ index, title }) {
-  const lines = [
-    `// ${title}`,
-    `const project = {`,
-    `  status: "production",`,
-    `  stack: "full-stack",`,
-    `  index: "${index}",`,
-    `}`,
-    ``,
-    `export default project`,
-  ]
+/* ── Branded project preview visuals ── */
+function MapVisual({ title, accent }) {
   return (
-    <div
-      className="w-full h-full flex flex-col justify-center p-8 font-mono text-xs leading-6 select-none"
-      style={{ background: 'var(--bg-4)' }}
-    >
-      {lines.map((line, i) => (
-        <div key={i} className="flex gap-4">
-          <span style={{ color: 'var(--text-faint)', minWidth: '1.5rem', textAlign: 'right' }}>{i + 1}</span>
-          <span style={{
-            color: line.startsWith('//') ? 'var(--text-faint)'
-              : line.includes('project') || line.includes('export') ? 'var(--lime)'
-              : line.includes('"') ? '#a8d8a8'
-              : 'var(--text-muted)',
-          }}>
-            {line}
-          </span>
-        </div>
+    <svg width="100%" height="100%" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block' }}>
+      {/* Map grid */}
+      {[0,1,2,3,4,5].map(r => (
+        <line key={`h${r}`} x1="0" y1={r*60} x2="480" y2={r*60} stroke="rgba(182,245,66,0.06)" strokeWidth="1"/>
       ))}
+      {[0,1,2,3,4,5,6,7].map(c => (
+        <line key={`v${c}`} x1={c*70} y1="0" x2={c*70} y2="320" stroke="rgba(182,245,66,0.06)" strokeWidth="1"/>
+      ))}
+      {/* Roads */}
+      <path d="M0 160 Q120 140 240 160 Q360 180 480 160" stroke="rgba(255,255,255,0.12)" strokeWidth="8" fill="none"/>
+      <path d="M0 160 Q120 140 240 160 Q360 180 480 160" stroke="rgba(255,255,255,0.06)" strokeWidth="16" fill="none"/>
+      <path d="M200 0 Q220 80 240 160 Q260 240 280 320" stroke="rgba(255,255,255,0.10)" strokeWidth="6" fill="none"/>
+      <path d="M80 0 L100 320" stroke="rgba(255,255,255,0.05)" strokeWidth="4" fill="none"/>
+      <path d="M380 0 L360 320" stroke="rgba(255,255,255,0.05)" strokeWidth="4" fill="none"/>
+      {/* Route highlight */}
+      <path d="M60 260 Q140 200 240 160 Q320 130 420 80" stroke={accent} strokeWidth="3" fill="none" strokeDasharray="8 4" opacity="0.9"/>
+      {/* Start pin */}
+      <circle cx="60" cy="260" r="8" fill={accent} opacity="0.9"/>
+      <circle cx="60" cy="260" r="14" fill={accent} opacity="0.15"/>
+      {/* End pin */}
+      <circle cx="420" cy="80" r="8" fill={accent} opacity="0.9"/>
+      <circle cx="420" cy="80" r="14" fill={accent} opacity="0.15"/>
+      {/* Waypoint */}
+      <circle cx="240" cy="160" r="5" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="240" cy="160" r="10" fill="rgba(255,255,255,0.08)"/>
+      {/* UI panel */}
+      <rect x="16" y="16" width="140" height="72" rx="2" fill="rgba(10,10,10,0.85)" stroke="rgba(182,245,66,0.2)" strokeWidth="1"/>
+      <text x="28" y="36" fill={accent} fontSize="8" fontFamily="monospace" opacity="0.8">SMART CITY NAVIGATOR</text>
+      <text x="28" y="52" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="monospace">Route: Optimized</text>
+      <text x="28" y="64" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="monospace">Distance: 4.2 km</text>
+      <text x="28" y="76" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="monospace">Accessibility: ON</text>
+      {/* Compass */}
+      <circle cx="448" cy="272" r="20" fill="rgba(10,10,10,0.7)" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/>
+      <text x="448" y="267" fill={accent} fontSize="9" fontFamily="monospace" textAnchor="middle">N</text>
+      <line x1="448" y1="256" x2="448" y2="262" stroke={accent} strokeWidth="1.5"/>
+      <line x1="448" y1="278" x2="448" y2="284" stroke="rgba(255,255,255,0.3)" strokeWidth="1"/>
+    </svg>
+  )
+}
+
+function VisionVisual({ accent }) {
+  return (
+    <svg width="100%" height="100%" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block' }}>
+      {/* Camera frame */}
+      <rect x="40" y="30" width="400" height="260" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+      {/* Corner brackets */}
+      {[[40,30],[440,30],[40,290],[440,290]].map(([x,y],i) => {
+        const dx = i%2===0?1:-1, dy = i<2?1:-1
+        return <g key={i}>
+          <line x1={x} y1={y} x2={x+dx*20} y2={y} stroke={accent} strokeWidth="2" opacity="0.8"/>
+          <line x1={x} y1={y} x2={x} y2={y+dy*20} stroke={accent} strokeWidth="2" opacity="0.8"/>
+        </g>
+      })}
+      {/* Detection boxes */}
+      <rect x="120" y="80" width="100" height="120" rx="1" fill="none" stroke={accent} strokeWidth="1.5" strokeDasharray="4 2" opacity="0.7"/>
+      <rect x="260" y="100" width="80" height="90" rx="1" fill="none" stroke="rgba(255,200,100,0.7)" strokeWidth="1.5" strokeDasharray="4 2"/>
+      <rect x="160" y="190" width="120" height="60" rx="1" fill="none" stroke="rgba(100,200,255,0.6)" strokeWidth="1.5" strokeDasharray="4 2"/>
+      {/* Labels */}
+      <rect x="120" y="68" width="60" height="14" rx="1" fill={accent} opacity="0.9"/>
+      <text x="126" y="79" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">PERSON 94%</text>
+      <rect x="260" y="88" width="52" height="14" rx="1" fill="rgba(255,200,100,0.9)"/>
+      <text x="265" y="99" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">OBJECT 87%</text>
+      <rect x="160" y="178" width="46" height="14" rx="1" fill="rgba(100,200,255,0.9)"/>
+      <text x="165" y="189" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">TEXT 91%</text>
+      {/* Scan line */}
+      <line x1="40" y1="160" x2="440" y2="160" stroke={accent} strokeWidth="1" opacity="0.3"/>
+      {/* Status bar */}
+      <rect x="40" y="256" width="400" height="34" fill="rgba(0,0,0,0.6)"/>
+      <circle cx="60" cy="273" r="5" fill={accent} opacity="0.9"/>
+      <text x="74" y="277" fill={accent} fontSize="8" fontFamily="monospace">YOLO v8 · LIVE</text>
+      <text x="260" y="277" fill="rgba(255,255,255,0.4)" fontSize="8" fontFamily="monospace">OCR: ACTIVE · TTS: ON</text>
+      {/* FPS counter */}
+      <text x="400" y="277" fill="rgba(255,255,255,0.3)" fontSize="8" fontFamily="monospace">30fps</text>
+    </svg>
+  )
+}
+
+function DashboardVisual({ accent }) {
+  const bars = [65, 80, 45, 90, 55, 70, 85]
+  return (
+    <svg width="100%" height="100%" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block' }}>
+      {/* Top nav */}
+      <rect x="0" y="0" width="480" height="40" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
+      <circle cx="20" cy="20" r="6" fill={accent} opacity="0.8"/>
+      <text x="34" y="24" fill="rgba(255,255,255,0.7)" fontSize="9" fontFamily="monospace" fontWeight="bold">WanderWise</text>
+      <text x="340" y="24" fill="rgba(255,255,255,0.3)" fontSize="8" fontFamily="monospace">Dashboard · Trips · Budget</text>
+      {/* Stat cards */}
+      {[['3', 'Active Trips', 60], ['₹24,500', 'Budget Used', 200], ['12', 'Destinations', 340]].map(([val, lbl, x]) => (
+        <g key={lbl}>
+          <rect x={x} y="52" width="110" height="56" rx="2" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
+          <text x={x+12} y="74" fill={accent} fontSize="14" fontFamily="monospace" fontWeight="bold">{val}</text>
+          <text x={x+12} y="90" fill="rgba(255,255,255,0.35)" fontSize="7" fontFamily="monospace">{lbl}</text>
+        </g>
+      ))}
+      {/* Bar chart */}
+      <text x="60" y="136" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">MONTHLY EXPENSES</text>
+      {bars.map((h, i) => (
+        <g key={i}>
+          <rect x={60 + i*42} y={220 - h*0.7} width="28" height={h*0.7} rx="1"
+            fill={i === 3 ? accent : 'rgba(182,245,66,0.2)'} opacity={i===3?0.9:0.7}/>
+        </g>
+      ))}
+      <line x1="52" y1="220" x2="360" y2="220" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+      {/* Trip list */}
+      <rect x="380" y="120" width="88" height="160" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
+      <text x="392" y="138" fill={accent} fontSize="7" fontFamily="monospace">UPCOMING</text>
+      {['Ooty · Jun 12', 'Goa · Jul 4', 'Munnar · Aug'].map((t, i) => (
+        <g key={t}>
+          <line x1="388" y1={152+i*32} x2="460" y2={152+i*32} stroke="rgba(255,255,255,0.05)" strokeWidth="1"/>
+          <circle cx="394" cy={162+i*32} r="3" fill={accent} opacity="0.6"/>
+          <text x="402" y={166+i*32} fill="rgba(255,255,255,0.4)" fontSize="7" fontFamily="monospace">{t}</text>
+        </g>
+      ))}
+      {/* Bottom status */}
+      <rect x="0" y="280" width="480" height="40" fill="rgba(0,0,0,0.4)"/>
+      <text x="60" y="304" fill="rgba(255,255,255,0.25)" fontSize="7" fontFamily="monospace">MongoDB · Express · React · Node.js</text>
+      <text x="360" y="304" fill={accent} fontSize="7" fontFamily="monospace" opacity="0.6">MERN Stack</text>
+    </svg>
+  )
+}
+
+function DetectionVisual({ accent }) {
+  return (
+    <svg width="100%" height="100%" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block' }}>
+      {/* Feed area */}
+      <rect x="20" y="20" width="260" height="180" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+      {/* Grid overlay on feed */}
+      {[1,2,3].map(r => <line key={`h${r}`} x1="20" y1={20+r*45} x2="280" y2={20+r*45} stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>)}
+      {[1,2,3,4].map(c => <line key={`v${c}`} x1={20+c*52} y1="20" x2={20+c*52} y2="200" stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>)}
+      {/* Detection box */}
+      <rect x="80" y="50" width="120" height="120" rx="1" fill="none" stroke={accent} strokeWidth="2" opacity="0.85"/>
+      {/* Corner ticks */}
+      {[[80,50],[200,50],[80,170],[200,170]].map(([x,y],i) => {
+        const dx=i%2===0?1:-1, dy=i<2?1:-1
+        return <g key={i}>
+          <line x1={x} y1={y} x2={x+dx*12} y2={y} stroke={accent} strokeWidth="2"/>
+          <line x1={x} y1={y} x2={x} y2={y+dy*12} stroke={accent} strokeWidth="2"/>
+        </g>
+      })}
+      {/* Label */}
+      <rect x="80" y="36" width="80" height="16" rx="1" fill={accent}/>
+      <text x="86" y="48" fill="#000" fontSize="8" fontFamily="monospace" fontWeight="bold">WILDLIFE 96%</text>
+      {/* Alert badge */}
+      <circle cx="240" cy="50" r="12" fill="rgba(255,80,80,0.9)"/>
+      <text x="240" y="54" fill="#fff" fontSize="9" fontFamily="monospace" textAnchor="middle" fontWeight="bold">!</text>
+      {/* LIVE badge */}
+      <rect x="20" y="20" width="40" height="16" rx="1" fill="rgba(255,80,80,0.8)"/>
+      <text x="26" y="31" fill="#fff" fontSize="8" fontFamily="monospace" fontWeight="bold">LIVE</text>
+      {/* Alert panel */}
+      <rect x="296" y="20" width="164" height="180" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
+      <text x="308" y="40" fill={accent} fontSize="8" fontFamily="monospace">ALERT LOG</text>
+      {[['22:14', 'Elephant detected', accent],['22:09', 'Boar detected', 'rgba(255,200,100,0.8)'],['21:55', 'Clear', 'rgba(255,255,255,0.3)']].map(([t,msg,c],i) => (
+        <g key={i}>
+          <line x1="300" y1={52+i*40} x2="456" y2={52+i*40} stroke="rgba(255,255,255,0.05)" strokeWidth="1"/>
+          <text x="308" y={66+i*40} fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">{t}</text>
+          <text x="308" y={78+i*40} fill={c} fontSize="7" fontFamily="monospace">{msg}</text>
+        </g>
+      ))}
+      {/* Analytics bar */}
+      <rect x="20" y="216" width="440" height="84" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
+      <text x="32" y="234" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">INCIDENTS THIS WEEK</text>
+      {[8,3,12,5,9,14,6].map((h,i) => (
+        <rect key={i} x={32+i*56} y={290-h*3} width="36" height={h*3} rx="1"
+          fill={i===5?accent:'rgba(182,245,66,0.25)'} opacity={i===5?0.9:0.7}/>
+      ))}
+      <text x="380" y="290" fill={accent} fontSize="7" fontFamily="monospace" opacity="0.7">YOLOv8 · FastAPI</text>
+    </svg>
+  )
+}
+
+function ProjectVisual({ project }) {
+  const { uiType, bg, accentColor, title } = project
+  return (
+    <div className="w-full h-full relative overflow-hidden" style={{ background: bg }}>
+      {uiType === 'map'       && <MapVisual title={title} accent={accentColor} />}
+      {uiType === 'vision'    && <VisionVisual accent={accentColor} />}
+      {uiType === 'dashboard' && <DashboardVisual accent={accentColor} />}
+      {uiType === 'detection' && <DetectionVisual accent={accentColor} />}
+      {/* Index watermark */}
+      <span
+        className="absolute bottom-3 right-4 font-black leading-none select-none pointer-events-none"
+        style={{ fontSize: '5rem', color: 'rgba(182,245,66,0.05)' }}
+      >
+        {project.index}
+      </span>
     </div>
   )
 }
 
-/* ─── Detail modal ────────────────────────────────────────── */
+/* ── Detail modal ── */
 function ProjectModal({ project, onClose }) {
   if (!project) return null
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
-      style={{ background: 'rgba(0,0,0,0.92)' }}
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-2xl my-8"
-        style={{ background: 'var(--bg-3)', border: '1px solid var(--border)' }}
-        onClick={e => e.stopPropagation()}
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+        style={{ background: 'rgba(0,0,0,0.92)' }}
+        onClick={onClose}
       >
-        {/* Header */}
-        <div className="flex items-start justify-between p-8 pb-6" style={{ borderBottom: '1px solid var(--border)' }}>
-          <div>
-            <p className="font-mono text-xs mb-2" style={{ color: 'var(--lime)' }}>{project.index} · {project.year}</p>
-            <h3 className="text-2xl font-black" style={{ color: 'var(--text)' }}>{project.title}</h3>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{project.tagline}</p>
-          </div>
-          <button
-            onClick={onClose}
-            className="text-xl ml-4 flex-shrink-0 transition-colors"
-            style={{ color: 'var(--text-faint)' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
-          >
-            <FaTimes />
-          </button>
-        </div>
-
-        <div className="p-8 flex flex-col gap-8">
-          {/* Problem */}
-          <div>
-            <p className="label mb-3">Problem</p>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.problem}</p>
+        <motion.div
+          initial={{ scale: 0.96, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.96, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+          className="relative w-full max-w-2xl my-8"
+          style={{ background: 'var(--bg-3)', border: '1px solid var(--border)' }}
+          onClick={e => e.stopPropagation()}
+        >
+          {/* Preview strip */}
+          <div className="w-full h-48 overflow-hidden" style={{ borderBottom: '1px solid var(--border)' }}>
+            <ProjectVisual project={project} />
           </div>
 
-          {/* Solution */}
-          <div>
-            <p className="label mb-3">Solution</p>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.solution}</p>
-          </div>
-
-          {/* Features */}
-          <div>
-            <p className="label mb-4">Key Features</p>
-            <div className="flex flex-col gap-2.5">
-              {project.features.map((f) => (
-                <div key={f} className="flex items-start gap-3">
-                  <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--lime)' }} />
-                  <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{f}</p>
-                </div>
-              ))}
+          {/* Header */}
+          <div className="flex items-start justify-between p-8 pb-6" style={{ borderBottom: '1px solid var(--border)' }}>
+            <div>
+              <p className="font-mono text-xs mb-2" style={{ color: 'var(--lime)' }}>{project.index} · {project.year}</p>
+              <h3 className="text-2xl font-black" style={{ color: 'var(--text)' }}>{project.title}</h3>
+              <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{project.tagline}</p>
             </div>
+            <button
+              onClick={onClose}
+              className="text-xl ml-4 flex-shrink-0 transition-colors"
+              style={{ color: 'var(--text-faint)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
+            >
+              <FaTimes />
+            </button>
           </div>
 
-          {/* Tech */}
-          <div>
-            <p className="label mb-4">Technologies</p>
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="font-mono text-xs px-3 py-1.5"
-                  style={{ border: '1px solid var(--lime-border)', color: 'var(--lime)' }}
-                >
-                  {t}
-                </span>
-              ))}
+          <div className="p-8 flex flex-col gap-8">
+            <div>
+              <p className="label mb-3">Problem</p>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.problem}</p>
             </div>
+            <div>
+              <p className="label mb-3">Solution</p>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.solution}</p>
+            </div>
+            <div>
+              <p className="label mb-4">Key Features</p>
+              <div className="flex flex-col gap-2.5">
+                {project.features.map((f) => (
+                  <div key={f} className="flex items-start gap-3">
+                    <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--lime)' }} />
+                    <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{f}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="label mb-4">Technologies</p>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <span key={t} className="font-mono text-xs px-3 py-1.5" style={{ border: '1px solid var(--lime-border)', color: 'var(--lime)' }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 text-sm font-semibold self-start transition-colors"
+              style={{ color: 'var(--text-muted)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
+            >
+              <FaGithub /> View on GitHub <FaArrowRight className="text-xs" />
+            </a>
           </div>
-
-          {/* GitHub */}
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 text-sm font-semibold self-start transition-colors"
-            style={{ color: 'var(--text-muted)' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
-          >
-            <FaGithub /> View on GitHub <FaArrowRight className="text-xs" />
-          </a>
-        </div>
-      </div>
-    </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
   )
 }
 
-/* ─── Main component ──────────────────────────────────────── */
+/* ── Main component ── */
 export default function Projects() {
   const [apiProjects, setApiProjects] = useState([])
   const [selected, setSelected]       = useState(null)
   const [showAll, setShowAll]         = useState(false)
   const [search, setSearch]           = useState('')
   const [techFilter, setTechFilter]   = useState('')
+  const header = useReveal()
+  const list   = useReveal()
+  const more   = useReveal()
 
   useEffect(() => {
     fetchProjects()
@@ -221,7 +393,6 @@ export default function Projects() {
       .catch(() => {})
   }, [])
 
-  // Merge API projects (admin-added) with secondary list
   const extraProjects = apiProjects.length
     ? apiProjects.filter(p => !featured.find(f => f.title === p.title))
     : secondary
@@ -245,17 +416,20 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <motion.div
+          ref={header.ref}
+          variants={stagger}
+          initial="hidden"
+          animate={header.inView ? 'visible' : 'hidden'}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16"
+        >
           <div>
-            <p className="label mb-4">Work</p>
-            <h2 className="section-title">
-              Featured<br />
-              <span style={{ color: 'var(--lime)' }}>Projects</span>
-            </h2>
+            <motion.p variants={fadeIn} className="label mb-4">Work</motion.p>
+            <motion.h2 variants={fadeUp} className="section-title">
+              Featured<br /><span style={{ color: 'var(--lime)' }}>Projects</span>
+            </motion.h2>
           </div>
-
-          {/* Search + filter */}
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
@@ -274,52 +448,61 @@ export default function Projects() {
               <option value="">All Tech</option>
               {allTechs.map(t => <option key={t} value={t}>{t}</option>)}
             </select>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* ── Featured 4 — large editorial layout ── */}
         {filteredFeatured.length === 0 && (
           <p className="text-sm py-12 text-center" style={{ color: 'var(--text-faint)' }}>
             No projects match "{search || techFilter}"
           </p>
         )}
 
-        <div className="flex flex-col gap-px" style={{ border: filteredFeatured.length ? '1px solid var(--border)' : 'none' }}>
+        {/* Featured projects */}
+        <motion.div
+          ref={list.ref}
+          variants={stagger}
+          initial="hidden"
+          animate={list.inView ? 'visible' : 'hidden'}
+          className="flex flex-col gap-px"
+          style={{ border: filteredFeatured.length ? '1px solid var(--border)' : 'none' }}
+        >
           {filteredFeatured.map((project, i) => {
             const isEven = i % 2 === 0
             return (
-              <div
+              <motion.div
                 key={project.id}
+                variants={fadeUp}
                 className="grid md:grid-cols-2 gap-0 group cursor-pointer"
                 style={{ borderBottom: '1px solid var(--border)' }}
                 onClick={() => setSelected(project)}
               >
-                {/* Visual — alternates left/right */}
-                <div
+                {/* Visual panel */}
+                <motion.div
                   className={`relative h-64 md:h-80 overflow-hidden ${isEven ? 'md:order-1' : 'md:order-2'}`}
-                  style={{ background: 'var(--bg-4)' }}
+                  whileHover={{ scale: 1.01 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <ProjectVisual index={project.index} title={project.title} />
+                  <ProjectVisual project={project} />
                   {/* Lime overlay on hover */}
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    style={{ background: 'rgba(182,245,66,0.03)' }}
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
+                    style={{ background: 'rgba(182,245,66,0.04)', mixBlendMode: 'screen' }}
                   />
-                  {/* Index watermark */}
-                  <span
-                    className="absolute bottom-4 right-4 font-black text-6xl leading-none select-none pointer-events-none"
-                    style={{ color: 'rgba(182,245,66,0.06)', fontVariantNumeric: 'tabular-nums' }}
+                  {/* "No screenshot" notice */}
+                  <div
+                    className="absolute bottom-3 left-3 font-mono text-xs px-2 py-1 pointer-events-none"
+                    style={{ background: 'rgba(0,0,0,0.6)', color: 'rgba(255,255,255,0.25)', fontSize: '0.6rem' }}
                   >
-                    {project.index}
-                  </span>
-                </div>
+                    UI Preview
+                  </div>
+                </motion.div>
 
-                {/* Content */}
+                {/* Content panel */}
                 <div
                   className={`p-8 md:p-12 flex flex-col justify-between ${isEven ? 'md:order-2' : 'md:order-1'}`}
                   style={{
                     background: 'var(--bg-3)',
-                    borderLeft: isEven ? '1px solid var(--border)' : 'none',
+                    borderLeft:  isEven ? '1px solid var(--border)' : 'none',
                     borderRight: isEven ? 'none' : '1px solid var(--border)',
                   }}
                 >
@@ -328,9 +511,8 @@ export default function Projects() {
                       <span className="font-mono text-xs" style={{ color: 'var(--lime)' }}>{project.index}</span>
                       <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>{project.year}</span>
                     </div>
-
                     <h3
-                      className="text-2xl md:text-3xl font-black mb-2 transition-colors duration-200"
+                      className="text-2xl md:text-3xl font-black mb-2 transition-colors duration-200 group-hover:text-[var(--lime)]"
                       style={{ color: 'var(--text)', lineHeight: 1.1 }}
                     >
                       {project.title}
@@ -339,27 +521,16 @@ export default function Projects() {
                     <p className="text-sm leading-relaxed mb-8" style={{ color: 'var(--text-muted)' }}>
                       {project.description}
                     </p>
-
-                    {/* Tech */}
                     <div className="flex flex-wrap gap-2 mb-8">
                       {project.tech.map(t => (
-                        <span
-                          key={t}
-                          className="font-mono text-xs px-2.5 py-1"
-                          style={{ border: '1px solid var(--border)', color: 'var(--text-faint)' }}
-                        >
+                        <span key={t} className="font-mono text-xs px-2.5 py-1" style={{ border: '1px solid var(--border)', color: 'var(--text-faint)' }}>
                           {t}
                         </span>
                       ))}
                     </div>
                   </div>
-
-                  {/* Actions */}
                   <div className="flex items-center gap-6 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
-                    <button
-                      className="flex items-center gap-2 text-xs font-mono transition-colors"
-                      style={{ color: 'var(--lime)' }}
-                    >
+                    <button className="flex items-center gap-2 text-xs font-mono transition-colors" style={{ color: 'var(--lime)' }}>
                       View Details <FaArrowRight className="text-xs" />
                     </button>
                     <a
@@ -376,15 +547,21 @@ export default function Projects() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )
           })}
-        </div>
+        </motion.div>
 
-        {/* ── Secondary projects ── */}
+        {/* Secondary projects */}
         {filteredExtra.length > 0 && (
-          <div className="mt-16">
-            <div className="flex items-center justify-between mb-8">
+          <motion.div
+            ref={more.ref}
+            variants={stagger}
+            initial="hidden"
+            animate={more.inView ? 'visible' : 'hidden'}
+            className="mt-16"
+          >
+            <motion.div variants={fadeIn} className="flex items-center justify-between mb-8">
               <p className="label">More Projects</p>
               <button
                 onClick={() => setShowAll(!showAll)}
@@ -395,23 +572,21 @@ export default function Projects() {
               >
                 {showAll ? <><FaChevronUp /> Collapse</> : <><FaChevronDown /> Show All</>}
               </button>
-            </div>
+            </motion.div>
 
-            <div
+            <motion.div
+              variants={stagger}
               className="grid grid-cols-1 sm:grid-cols-2 gap-px"
               style={{ border: '1px solid var(--border)' }}
             >
               {(showAll ? filteredExtra : filteredExtra.slice(0, 2)).map((p) => (
-                <div
+                <motion.div
                   key={p._id || p.id || p.title}
-                  className="p-8 flex flex-col gap-5 group transition-colors duration-200"
-                  style={{
-                    background: 'var(--bg-3)',
-                    borderRight: '1px solid var(--border)',
-                    borderBottom: '1px solid var(--border)',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-4)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'var(--bg-3)'}
+                  variants={fadeUp}
+                  className="p-8 flex flex-col gap-5 transition-colors duration-200"
+                  style={{ background: 'var(--bg-3)', borderRight: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
+                  whileHover={{ background: 'var(--bg-4)' }}
+                  transition={{ duration: 0.15 }}
                 >
                   <div className="flex items-start justify-between">
                     <h3 className="text-base font-bold" style={{ color: 'var(--text)' }}>{p.title}</h3>
@@ -437,15 +612,13 @@ export default function Projects() {
                   >
                     <FaGithub /> GitHub
                   </a>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         )}
-
       </div>
 
-      {/* Detail modal */}
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   )
