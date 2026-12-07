@@ -134,6 +134,90 @@ body {
   }
 }
 
+/* ── Animated gradient border ── */
+@keyframes gradientBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Ambient glow ── */
+.glow-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0.4;
+  background: radial-gradient(ellipse 80% 60% at 30% 20%, rgba(34,211,238,0.15), transparent 50%),
+              radial-gradient(ellipse 60% 80% at 70% 80%, rgba(59,130,246,0.12), transparent 50%),
+              radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139,92,246,0.1), transparent 50%);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* ── Image hover animation ── */
+.image-zoom {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              brightness 0.3s ease;
+}
+
+.image-zoom:hover {
+  transform: scale(1.02) translateY(-2px);
+  brightness: 1.1;
+}
+
+/* ── Parallax on hover ── */
+.parallax-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.parallax-hover:hover {
+  transform: translateY(-4px) translateX(-4px);
+}
+
+/* ── Card hover effect ── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(34, 211, 238, 0.15);
+}
+
+/* ── Scroll reveal stagger ── */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-stagger > *:nth-child(1) { transition-delay: 0.1s; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 0.2s; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 0.3s; }
+.reveal-stagger > *:nth-child(4) { transition-delay: 0.4s; }
+.reveal-stagger > *:nth-child(5) { transition-delay: 0.5s; }
+
+.reveal-stagger.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-stagger > * {
+    transition: none !important;
+  }
+}
+
 /* ── Noise texture overlay ── */
 body::after {
   content: '';
