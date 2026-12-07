@@ -87,8 +87,13 @@ export default function Contact() {
             </div>
 
             <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
-              <p className="label mb-3">Response Time</p>
-              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Usually within 24 hours.</p>
+              <p className="label mb-3">Availability</p>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-2 h-2 rounded-full" style={{ background: 'var(--lime)', boxShadow: '0 0 6px var(--lime)' }} />
+                <span className="text-sm font-mono" style={{ color: 'var(--lime)' }}>Open to opportunities</span>
+              </div>
+              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Internships · Collaborations · Projects</p>
+              <p className="text-xs mt-2 font-mono" style={{ color: 'var(--text-faint)' }}>Response within 24 hours.</p>
             </div>
           </div>
 
