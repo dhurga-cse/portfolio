@@ -1,55 +1,112 @@
-import { FaGithub, FaLinkedin, FaFileAlt } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaArrowRight } from 'react-icons/fa'
 import { HiMail } from 'react-icons/hi'
 
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-screen flex items-center section-padding pt-24 sm:pt-28 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-48 sm:w-64 h-48 sm:h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="hero"
+      className="min-h-screen flex flex-col justify-end section-pad pt-32 relative overflow-hidden"
+    >
+      {/* Subtle lime glow — top right */}
+      <div
+        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle at 80% 10%, rgba(182,245,66,0.06) 0%, transparent 65%)',
+        }}
+      />
 
-      <div className="max-w-6xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-10 md:gap-12">
-        {/* Text */}
-        <div className="flex-1 text-center md:text-left animate-slide-up">
-          <p className="font-mono text-violet-500 text-sm mb-3 tracking-widest">Hello, World! 👋</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight" style={{ color: 'var(--text-heading)' }}>
-            I'm <span className="gradient-text">Dhurga</span>
+      <div className="max-w-7xl mx-auto w-full">
+
+        {/* Status pill */}
+        <div className="flex items-center gap-2 mb-10">
+          <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--lime)' }} />
+          <span className="font-mono text-xs tracking-widest uppercase" style={{ color: 'var(--text-muted)' }}>
+            Available for internships
+          </span>
+        </div>
+
+        {/* Main heading — editorial large type */}
+        <div className="mb-8">
+          <h1
+            className="font-black leading-[0.9] tracking-tight mb-4"
+            style={{ fontSize: 'clamp(3.5rem, 10vw, 9rem)', color: 'var(--text)' }}
+          >
+            Dhurga
           </h1>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-300 mb-4">Full Stack Developer</h2>
-          <p className="font-mono text-slate-400 text-sm md:text-base mb-8">
-            MERN &nbsp;|&nbsp; Django &nbsp;|&nbsp; AI Projects &nbsp;|&nbsp; 280+ LeetCode
-          </p>
+          <h1
+            className="font-black leading-[0.9] tracking-tight"
+            style={{ fontSize: 'clamp(3.5rem, 10vw, 9rem)', color: 'var(--lime)' }}
+          >
+            Ganesan
+          </h1>
+        </div>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4">
-            <a href="/resume.pdf" target="_blank" rel="noreferrer" className="btn-primary flex items-center gap-2">
-              <FaFileAlt /> Resume
-            </a>
-            <a href="https://github.com/dhurga-cse" target="_blank" rel="noreferrer" className="btn-outline flex items-center gap-2">
-              <FaGithub /> GitHub
-            </a>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-outline flex items-center gap-2"
-            >
-              <HiMail /> Contact
-            </button>
+        {/* Role + description row */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+          <div className="max-w-xl">
+            <p className="text-lg md:text-xl font-light leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              Full Stack Developer — MERN, Django, AI/ML.
+              <br />
+              Building production-grade software from UI to infrastructure.
+            </p>
           </div>
 
-          {/* Social row */}
-          <div className="flex justify-center md:justify-start gap-5 mt-8">
-            <a href="https://github.com/dhurga-cse" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-violet-500 text-xl transition-colors"><FaGithub /></a>
-            <a href="https://www.linkedin.com/in/dhurga-g-21932b328/" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-violet-500 text-xl transition-colors"><FaLinkedin /></a>
-            <a href="mailto:dhurga.g2024cse@sece.ac.in" className="text-slate-400 hover:text-violet-500 text-xl transition-colors"><HiMail /></a>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>280+ LeetCode</span>
+            <span style={{ color: 'var(--border-md)' }}>·</span>
+            <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>1380+ Skillrack</span>
+            <span style={{ color: 'var(--border-md)' }}>·</span>
+            <span className="font-mono text-xs" style={{ color: 'var(--text-faint)' }}>6 Projects</span>
           </div>
         </div>
 
-        {/* Profile image */}
-        <div className="flex-shrink-0 animate-float">
-          <div className="relative w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 blur-md opacity-60" />
-            <div className="relative w-full h-full rounded-full border-2 border-violet-500/50 overflow-hidden bg-surface flex items-center justify-center">
-              <img src="/profile.jpeg" alt="Dhurga" className="w-full h-full object-cover" />
-            </div>
+        {/* Divider */}
+        <div className="divider mb-8" />
+
+        {/* Bottom row — CTAs + socials */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-lime"
+            >
+              Download Resume <FaArrowRight className="text-xs" />
+            </a>
+            <button
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="btn-ghost"
+            >
+              Get In Touch
+            </button>
+          </div>
+
+          <div className="flex items-center gap-5">
+            <a href="https://github.com/dhurga-cse" target="_blank" rel="noreferrer"
+              className="transition-colors text-lg"
+              style={{ color: 'var(--text-faint)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
+            >
+              <FaGithub />
+            </a>
+            <a href="https://www.linkedin.com/in/dhurga-g-21932b328/" target="_blank" rel="noreferrer"
+              className="transition-colors text-lg"
+              style={{ color: 'var(--text-faint)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
+            >
+              <FaLinkedin />
+            </a>
+            <a href="mailto:dhurga.g2024cse@sece.ac.in"
+              className="transition-colors text-lg"
+              style={{ color: 'var(--text-faint)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--lime)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-faint)'}
+            >
+              <HiMail />
+            </a>
           </div>
         </div>
       </div>

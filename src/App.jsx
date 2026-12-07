@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext } from 'react'
+import { useEffect, createContext, useContext } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -20,13 +20,10 @@ export const useTheme = () => useContext(ThemeContext)
 
 function Portfolio() {
   useScrollReveal()
-
-  useEffect(() => {
-    trackVisit().catch(() => {})
-  }, [])
+  useEffect(() => { trackVisit().catch(() => {}) }, [])
 
   return (
-    <div className="bg-primary text-slate-200 font-sans">
+    <div style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       <Navbar />
       <Hero />
       <About />
@@ -43,15 +40,9 @@ function Portfolio() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(false)
   const isAdmin = window.location.pathname.startsWith('/admin')
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('light', !dark)
-  }, [dark])
-
   return (
-    <ThemeContext.Provider value={{ dark, setDark }}>
+    <ThemeContext.Provider value={{}}>
       <AuthProvider>
         {isAdmin ? <AdminApp /> : <Portfolio />}
       </AuthProvider>

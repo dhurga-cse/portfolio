@@ -5,83 +5,96 @@ import { VscVscode } from 'react-icons/vsc'
 const categories = [
   {
     title: 'Languages',
-    color: 'from-violet-500 to-purple-600',
     skills: [
-      { name: 'C',          icon: <SiC className="text-blue-400" /> },
-      { name: 'C++',        icon: <SiCplusplus className="text-blue-500" /> },
-      { name: 'Java',       icon: <FaJava className="text-orange-400" /> },
-      { name: 'Python',     icon: <FaPython className="text-yellow-400" /> },
-      { name: 'JavaScript', icon: <SiJavascript className="text-yellow-400" /> },
-      { name: 'HTML',       icon: <FaHtml5 className="text-orange-400" /> },
-      { name: 'CSS',        icon: <FaCss3Alt className="text-blue-400" /> },
+      { name: 'C',          icon: <SiC /> },
+      { name: 'C++',        icon: <SiCplusplus /> },
+      { name: 'Java',       icon: <FaJava /> },
+      { name: 'Python',     icon: <FaPython /> },
+      { name: 'JavaScript', icon: <SiJavascript /> },
+      { name: 'HTML',       icon: <FaHtml5 /> },
+      { name: 'CSS',        icon: <FaCss3Alt /> },
     ],
   },
   {
     title: 'Frameworks',
-    color: 'from-cyan-500 to-blue-600',
     skills: [
-      { name: 'React.js',   icon: <FaReact className="text-cyan-400" /> },
-      { name: 'Node.js',    icon: <FaNodeJs className="text-green-500" /> },
-      { name: 'Express.js', icon: <SiExpress className="text-slate-400" /> },
-      { name: 'Django',     icon: <SiDjango className="text-green-500" /> },
-      { name: 'SpringBoot', icon: <SiSpringboot className="text-green-400" /> },
+      { name: 'React.js',   icon: <FaReact /> },
+      { name: 'Node.js',    icon: <FaNodeJs /> },
+      { name: 'Express.js', icon: <SiExpress /> },
+      { name: 'Django',     icon: <SiDjango /> },
+      { name: 'SpringBoot', icon: <SiSpringboot /> },
     ],
   },
   {
-    title: 'Database & Tools',
-    color: 'from-emerald-500 to-teal-600',
+    title: 'Databases',
     skills: [
-      { name: 'MongoDB',      icon: <SiMongodb className="text-green-500" /> },
-      { name: 'SQL',          icon: <SiMysql className="text-blue-400" /> },
-      { name: 'PostgreSQL',   icon: <SiPostgresql className="text-blue-400" /> },
-      { name: 'Git & GitHub', icon: <FaGitAlt className="text-orange-400" /> },
-      { name: 'Postman',      icon: <SiPostman className="text-orange-500" /> },
-      { name: 'VS Code',      icon: <VscVscode className="text-blue-400" /> },
-      { name: 'IntelliJ',     icon: <SiIntellijidea className="text-pink-500" /> },
-      { name: 'Google Colab', icon: <SiGooglecolab className="text-yellow-500" /> },
-      { name: 'PowerBI',      icon: <span className="text-yellow-400 font-bold text-xs">PBI</span> },
+      { name: 'MongoDB',    icon: <SiMongodb /> },
+      { name: 'MySQL',      icon: <SiMysql /> },
+      { name: 'PostgreSQL', icon: <SiPostgresql /> },
     ],
   },
   {
-    title: 'Core Concepts',
-    color: 'from-pink-500 to-rose-600',
+    title: 'Tools',
     skills: [
-      { name: 'DSA',  icon: <span className="text-pink-500 font-bold text-xs">DSA</span> },
-      { name: 'OOP',  icon: <span className="text-rose-500 font-bold text-xs">OOP</span> },
-      { name: 'DBMS', icon: <span className="text-fuchsia-500 font-bold text-xs">DB</span> },
-      { name: 'DAA',  icon: <span className="text-purple-500 font-bold text-xs">DAA</span> },
+      { name: 'Git & GitHub', icon: <FaGitAlt /> },
+      { name: 'Postman',      icon: <SiPostman /> },
+      { name: 'VS Code',      icon: <VscVscode /> },
+      { name: 'IntelliJ',     icon: <SiIntellijidea /> },
+      { name: 'Google Colab', icon: <SiGooglecolab /> },
+    ],
+  },
+  {
+    title: 'Concepts',
+    skills: [
+      { name: 'Data Structures & Algorithms' },
+      { name: 'Object-Oriented Programming' },
+      { name: 'Database Management Systems' },
+      { name: 'Design & Analysis of Algorithms' },
+      { name: 'REST API Design' },
+      { name: 'JWT Authentication' },
     ],
   },
 ]
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-padding">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold mb-2">Tech <span className="gradient-text">Stack</span></h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-violet-500 to-cyan-500 rounded mb-10" />
+    <section id="skills" className="section-pad" style={{ borderTop: '1px solid var(--border)', background: 'var(--bg-2)' }}>
+      <div className="max-w-7xl mx-auto">
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {categories.map(({ title, color, skills }, i) => (
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div>
+            <p className="label mb-4">Tech Stack</p>
+            <h2 className="section-title">Skills &<br /><span style={{ color: 'var(--lime)' }}>Technologies</span></h2>
+          </div>
+          <p className="text-sm max-w-xs" style={{ color: 'var(--text-faint)' }}>
+            Tools and technologies I use to build production-grade software.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ border: '1px solid var(--border)' }}>
+          {categories.map(({ title, skills }) => (
             <div
               key={title}
-              className="bg-surface border border-white/5 rounded-2xl p-5 sm:p-6 card-hover"
-              style={{ animationDelay: `${i * 100}ms` }}
+              className="p-8"
+              style={{ background: 'var(--bg-3)', borderRight: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
             >
-              <div className={`inline-block text-xs font-semibold px-3 py-1 rounded-full bg-gradient-to-r ${color} text-white mb-5`}>
-                {title}
-              </div>
+              <p className="label mb-6">{title}</p>
               <div className="flex flex-col gap-3">
                 {skills.map(({ name, icon }) => (
-                  <div key={name} className="flex items-center gap-3 text-slate-300 text-sm">
-                    <span className="text-lg w-5 flex items-center justify-center flex-shrink-0">{icon}</span>
-                    {name}
+                  <div key={name} className="flex items-center gap-3">
+                    {icon && (
+                      <span className="text-base w-5 flex-shrink-0" style={{ color: 'var(--text-faint)' }}>
+                        {icon}
+                      </span>
+                    )}
+                    <span className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>{name}</span>
                   </div>
                 ))}
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )
